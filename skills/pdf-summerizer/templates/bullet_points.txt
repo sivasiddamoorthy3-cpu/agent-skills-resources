@@ -1,0 +1,4 @@
+📄 Key Points from {{FILENAME}}
+📑 Pages: {{PAGE_COUNT}} | 📝 Words: ~{{WORD_COUNT}}
+
+{{SUMMARY}}
