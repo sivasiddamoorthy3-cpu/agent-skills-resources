@@ -1,0 +1,16 @@
+# Core PDF handling
+pypdf>=4.0.0
+
+# OCR support (for scanned PDFs)
+pytesseract>=0.3.10
+pdf2image>=1.17.0
+Pillow>=10.0.0
+
+# LLM Integration (Anthropic Claude)
+anthropic>=0.39.0
+
+# Token counting for smart chunking
+tiktoken>=0.7.0
+
+# Environment variables
+python-dotenv>=1.0.0
