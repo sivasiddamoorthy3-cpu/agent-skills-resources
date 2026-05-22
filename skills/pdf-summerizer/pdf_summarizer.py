@@ -45,14 +45,17 @@ def main():
     format_map = {"1": "brief", "2": "detailed", "3": "bullets"}
     format_name = format_map.get(choice, "brief")
 
-    print(f"\n⏳ Processing... (this may take a moment for large PDFs)\n")
+    print("\n⏳ Processing... (this may take a moment for large PDFs)\n")
 
     try:
         result = generate_summary(file_path, format_name)
         print("=" * 50)
         print("  ✅  SUMMARY READY  ✅")
         print("=" * 50 + "\n")
-        print(result)
+        if isinstance(result, dict):
+            print(result.get("summary", str(result)))
+        else:
+            print(result)
         print("\n" + "=" * 50)
     except Exception as e:
         print(f"❌ Error: {e}")
