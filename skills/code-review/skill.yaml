@@ -1,0 +1,16 @@
+name: code-review
+version: 1.0.0
+description: Code review for one or more repos. Finds bugs, security issues, and performance problems. Fixes critical and warning issues. Optionally validates against spec artifacts and contracts if present. Supports multi-repo cross-compatibility checks. Use when reviewing code changes before pushing or merging.
+author: holaks
+role: engineering
+domain: engineering
+tags:
+  - code-review
+  - security
+  - performance
+  - spec-validation
+  - cross-repo
+dependencies: []
+status: active
+created: 2025-01-01
+updated: 2025-07-04

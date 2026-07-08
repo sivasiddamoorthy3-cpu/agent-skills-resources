@@ -1,6 +1,6 @@
 # 🛠️ AI Agent Skills Collection
 
-A collection of **five production-ready AI Agent Skills** that follow the open Skills standard. Each skill can be:
+A collection of **nine production-ready AI Agent Skills** that follow the open Skills standard. Each skill can be:
 
 - ✅ Run **standalone** from the command line (interactive CLI)
 - ✅ Run via **direct script** with CLI arguments (automation-friendly)
@@ -17,6 +17,10 @@ A collection of **five production-ready AI Agent Skills** that follow the open S
 | 3 | **PDF Summarizer** | `pdf-summerizer/` | *"Summarize this PDF in bullet points"* | Extracts text from PDFs and generates structured summaries (Brief, Detailed, Bullets, Q&A) |
 | 4 | **DCM Capability Updates Summary** | `dcm-capability-updates-summary/` | *"Summarize the DCM repo updates"* | Monitors DCM/dcm-workspace repo, analyzes Markdown changes, sends summary to Teams webhook |
 | 5 | **Stale Branch & PR Auditor** | `stale-branch-and-pr-auditor/` | *"Audit stale branches and PRs"* | Audits old/stale pull requests and branches, notifies owners, and keeps the repository clean |
+| 6 | **Black Duck Security Scanner (BD Scan)** | `bd-scan/` | *"Run a Black Duck security scan on our codebase"* | Connects with Black Duck to perform vulnerability, license compliance, and policy checks |
+| 7 | **Prisma Cloud IaC Scanner** | `prisma-scan/` | *"Scan our Kubernetes/Helm/Terraform manifests for security misconfigurations"* | Analyzes IaC templates (Terraform, CloudFormation, Kubernetes, Helm) against Prisma policies |
+| 8 | **Automated Code Reviewer** | `code-review/` | *"Review the changes in this pull request"* | Performs automated peer-reviews of code changes, checking style guides, patterns, and quality |
+| 9 | **Review Code Security Report Orchestrator** | `review-code-report/` | *"Generate a security report summary for the recent vulnerability scans"* | Correlates, consolidates, and formats Black Duck, Prisma, and Code Review reports into executive summaries |
 
 ---
 
@@ -58,12 +62,42 @@ skills/
 │   │   └── .env.example               ← Configuration template
 │   └── scripts/
 │       └── run.py                     ← Core tracking and notifier orchestrator script
-└── stale-branch-and-pr-auditor/
+├── stale-branch-and-pr-auditor/
+│   ├── skill.yaml                     ← Skill metadata
+│   ├── SKILL.md                       ← Agent instructions
+│   ├── README.md                      ← Human documentation
+│   └── scripts/
+│       └── run.py                     ← Auditor implementation script
+├── bd-scan/
+│   ├── skill.yaml                     ← Skill metadata
+│   ├── SKILL.md                       ← Agent instructions
+│   ├── README.md                      ← Human documentation
+│   └── scripts/
+│       └── run.py                     ← Black Duck scan runner/integrator script
+├── prisma-scan/
+│   ├── skill.yaml                     ← Skill metadata
+│   ├── SKILL.md                       ← Agent instructions
+│   ├── README.md                      ← Human documentation
+│   └── scripts/
+│       └── run.py                     ← Prisma scanner implementation script
+├── code-review/
+│   ├── skill.yaml                     ← Skill metadata
+│   ├── SKILL.md                       ← Agent instructions
+│   ├── README.md                      ← Human documentation
+│   ├── review-checklist.md            ← Standard review rules
+│   └── severity-guide.md              ← Review finding severity classifications
+└── review-code-report/
     ├── skill.yaml                     ← Skill metadata
     ├── SKILL.md                       ← Agent instructions
     ├── README.md                      ← Human documentation
     └── scripts/
-        └── run.py                     ← Auditor implementation script
+        ├── run.py                     ← Report Orchestrator runner
+        ├── align_with_standards.py    ← Align findings with compliance standards
+        ├── check_status.py            ← Check status of running reports
+        ├── consolidate_results.py     ← Consolidate Prisma/Black Duck/Code Review findings
+        ├── generate_report.py         ← Render report documents
+        ├── trigger_pipelines.py       ← Trigger external scan pipelines
+        └── upload_results.py          ← Push findings to central repositories
 ```
 
 ---
@@ -119,6 +153,28 @@ python skills/dcm-capability-updates-summary/scripts/run.py \
 python skills/stale-branch-and-pr-auditor/scripts/run.py \
   --days 30 \
   --dry-run
+
+# Black Duck Scan
+python skills/bd-scan/scripts/run.py \
+  --repo-dir "/path/to/repo" \
+  --output-file "bd-report.json" \
+  --dry-run
+
+# Prisma Cloud IaC Scan
+python skills/prisma-scan/scripts/run.py \
+  --iac-path "/path/to/iac-templates" \
+  --report-format "summary"
+
+# Automated Code Review
+# Review the current HEAD commit vs main
+python skills/code-review/scripts/run.py \
+  --diff-target "main"
+
+# Consolidated Security Report Generation
+python skills/review-code-report/scripts/run.py \
+  --project "DCM-Workspace" \
+  --consolidate \
+  --standards-align "OWASP,NIST"
 ```
 
 ### **Mode 3: AI Agent Mode**
@@ -131,6 +187,10 @@ cp -r skills/email-reply-drafter ~/.claude/skills/
 cp -r skills/pdf-summerizer ~/.claude/skills/
 cp -r skills/dcm-capability-updates-summary ~/.claude/skills/
 cp -r skills/stale-branch-and-pr-auditor ~/.claude/skills/
+cp -r skills/bd-scan ~/.claude/skills/
+cp -r skills/prisma-scan ~/.claude/skills/
+cp -r skills/code-review ~/.claude/skills/
+cp -r skills/review-code-report ~/.claude/skills/
 ```
 
 Then prompt naturally:
@@ -139,6 +199,10 @@ Then prompt naturally:
 > *"Summarize /path/to/report.pdf in bullet points."*
 > *"Summarize DCM workspace capability changes from the last 5 days."*
 > *"Audit stale pull requests and branches older than 30 days."*
+> *"Trigger a Black Duck scan on our repository under /path/to/project."*
+> *"Run a Prisma Cloud scan on our Terraform files in the Terraform directory."*
+> *"Review my PR branch and perform standard code style alignment checks."*
+> *"Consolidate the latest Black Duck and Prisma scan reports and generate an OWASP compliance summary."*
 
 ---
 
@@ -151,7 +215,7 @@ Then prompt naturally:
 | **anthropic** | PDF Summarizer (LLM mode) | `pip install anthropic` — optional, heuristic fallback available |
 | **tiktoken** | PDF Summarizer (chunking) | `pip install tiktoken` — optional, word-based fallback available |
 | **tesseract + poppler** | PDF Summarizer (OCR) | System packages for scanned PDFs — optional |
-| **requests** | DCM Capability, Stale Branch | `pip install requests` |
+| **requests** | DCM Capability, Stale Branch, BD Scan, Prisma, Review Report | `pip install requests` |
 | **AI Agent Platform** | All (Mode 3 only) | Claude Code, Windsurf, Cursor, AnythingLLM, etc. |
 
 ---

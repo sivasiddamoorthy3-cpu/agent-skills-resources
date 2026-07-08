@@ -1,0 +1,18 @@
+# Requirements for review-code-report skill (v2.0.0)
+# These dependencies are used by the run_review.py script
+
+# HTTP requests (GitHub API)
+requests>=2.31.0
+
+# SSL handling (warning suppression for self-signed certs)
+urllib3>=2.0.0
+
+# -------------------------------------------------------
+# External tools (installed separately, not via pip):
+#
+# grype (bd-scan) — dependency vulnerability scanner:
+#   curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
+#
+# checkov (prisma-scan) — IaC and secrets scanner:
+#   pip install checkov
+# -------------------------------------------------------

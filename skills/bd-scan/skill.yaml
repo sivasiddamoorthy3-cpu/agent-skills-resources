@@ -1,0 +1,18 @@
+name: bd-scan
+version: 1.0.0
+description: Scan repositories, PRs, or files locally for open-source vulnerabilities, license issues, and policy violations using grype. No server credentials needed. Single binary, no Java required. Shows prioritized findings, investigates specific CVEs, recommends remediation.
+author: divaky
+role: engineering
+domain: security
+tags:
+  - grype
+  - anchore
+  - vulnerability-scanning
+  - security
+  - open-source-compliance
+  - license-compliance
+  - local-scanning
+dependencies: []
+status: draft
+created: 2026-04-15
+updated: 2026-04-15

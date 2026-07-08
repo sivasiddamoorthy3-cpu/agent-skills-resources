@@ -1,0 +1,17 @@
+name: install-scan-tools
+version: 1.0.0
+description: Install all prerequisite tools for review-code-report with integrated security scanning (grype, checkov)
+author: system
+role: engineering
+domain: engineering
+tags:
+  - setup
+  - installation
+  - grype
+  - checkov
+  - bd-scan
+  - prisma-scan
+steps: []
+status: active
+created: 2026-04-21
+updated: 2026-04-21

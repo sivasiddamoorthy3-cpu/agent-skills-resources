@@ -1,0 +1,27 @@
+name: review-code-report                    # Skill directory name (kebab-case)
+version: 2.1.0
+description: Comprehensive code review skill that analyzes GitHub repositories using real API data and integrates bd-scan (grype) for dependency vulnerability scanning and prisma-scan (checkov) for IaC misconfiguration and secrets detection. Generates detailed reports with CVE tables, remediation guidance, and code quality metrics.
+author: system                              # System-generated skill
+role: engineering                           # pdm | cpo | engineering | epm
+domain: engineering                         # e.g., product-management, engineering, project-management
+tags:
+  - code-review
+  - security
+  - vulnerability-scan
+  - code-quality
+  - bd-scan
+  - grype
+  - prisma-scan
+  - checkov
+  - github
+  - static-analysis
+  - iac-scan
+  - secrets-detection
+  - sca
+  - dependency-scan
+dependencies:
+  - bd-scan                                 # grype-based dependency vulnerability scanning
+  - prisma-scan                             # checkov-based IaC and secrets scanning
+status: active                               # draft | active | deprecated
+created: 2026-04-15
+updated: 2026-04-21

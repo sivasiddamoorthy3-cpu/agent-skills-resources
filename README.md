@@ -15,6 +15,35 @@ A comprehensive collection of **production-ready AI Agent Skills** with guides, 
 | 3 | [**PDF Summarizer**](skills/pdf-summerizer/) | Extracts and summarizes PDFs with OCR, chunking, and LLM support | Advanced | Python 3.x + pypdf (+ optional: anthropic, tiktoken, tesseract) |
 | 4 | [**DCM Capability Updates Summary**](skills/dcm-capability-updates-summary/) | Monitors DCM/dcm-workspace repo, analyzes Markdown changes, sends summary to Teams webhook | Medium | Python 3.x + requests |
 | 5 | [**Stale Branch & PR Auditor**](skills/stale-branch-and-pr-auditor/) | Audits old/stale pull requests and branches, notifies owners, and keeps the repository clean | Medium | Python 3.x + requests |
+| 6 | [**Black Duck Security Scanner (BD Scan)**](skills/bd-scan/) | Connects with Black Duck to perform vulnerability, license compliance, and policy checks | Advanced | Python 3.x + requests |
+| 7 | [**Prisma Cloud IaC Scanner**](skills/prisma-scan/) | Analyzes IaC templates (Terraform, CloudFormation, Kubernetes, Helm) against Prisma policies | Advanced | Python 3.x + requests |
+| 8 | [**Automated Code Reviewer**](skills/code-review/) | Performs automated peer-reviews of code changes, checking style guides, patterns, and quality | Advanced | Python 3.x |
+| 9 | [**Review Code Security Report Orchestrator**](skills/review-code-report/) | Correlates, consolidates, and formats Black Duck, Prisma, and Code Review reports into executive summaries | Advanced | Python 3.x + requests |
+
+---
+
+## 🤖 Available Agents
+
+This repository hosts pre-configured, production-ready AI agents designed to automate complex, multi-step engineering tasks:
+
+### 🛡️ [**Security Report Agent**](agents/security-report-agent/)
+An autonomous agent specialized in orchestrating security tooling, evaluating reports, aligning findings with industry compliance standards (e.g., OWASP, NIST), and summarizing them for stakeholders.
+- **Location**: `agents/security-report-agent/`
+- **Usecase**: Ideal for automatic security analysis in CI/CD pipeline runs, overnight audit schedulers, or automated PR reviews.
+- **Skills Integrated**: Invokes `bd-scan`, `prisma-scan`, `code-review`, and `review-code-report` to generate consolidated quality gates.
+
+---
+
+## 🔄 Automated Workflows
+
+We provide multi-step operational playbooks (Workflows) that guide agents or developers through complex integration sequences:
+
+### 📋 [**Security Code Report Workflow**](workflows/security-code-report/)
+A systematic workflow outlining how to coordinate third-party scans, process outputs, and generate standard-aligned executive briefs.
+- **Location**: `workflows/security-code-report/`
+- **Usecase**: Steps for pulling changes from target repositories, spinning up temporary containers/environments, executing Black Duck & Prisma, consolidating files, and uploading findings.
+
+---
 
 ---
 
@@ -78,12 +107,46 @@ agent-skills-resources/
     │   └── scripts/
     │       └── run.py                 ← Core tracking and notifier orchestrator script
     │
-    └── stale-branch-and-pr-auditor/   ── Skill 5
+    ├── stale-branch-and-pr-auditor/   ── Skill 5
+    │   ├── skill.yaml                 ← Skill metadata
+    │   ├── SKILL.md                   ← Agent instructions
+    │   ├── README.md                  ← Human documentation
+    │   └── scripts/
+    │       └── run.py                 ← Auditor implementation script
+    │
+    ├── bd-scan/                       ── Skill 6
+    │   ├── skill.yaml                 ← Skill metadata
+    │   ├── SKILL.md                   ← Agent instructions
+    │   ├── README.md                  ← Human documentation
+    │   └── scripts/
+    │       └── run.py                 ← Scan runner script
+    │
+    ├── prisma-scan/                   ── Skill 7
+    │   ├── skill.yaml                 ← Skill metadata
+    │   ├── SKILL.md                   ← Agent instructions
+    │   ├── README.md                  ← Human documentation
+    │   └── scripts/
+    │       └── run.py                 ← Scan runner script
+    │
+    ├── code-review/                   ── Skill 8
+    │   ├── skill.yaml                 ← Skill metadata
+    │   ├── SKILL.md                   ← Agent instructions
+    │   ├── README.md                  ← Human documentation
+    │   ├── review-checklist.md        ← Checklist details
+    │   └── severity-guide.md          ← Severity guide details
+    │
+    └── review-code-report/            ── Skill 9
         ├── skill.yaml                 ← Skill metadata
         ├── SKILL.md                   ← Agent instructions
         ├── README.md                  ← Human documentation
         └── scripts/
-            └── run.py                 ← Auditor implementation script
+            ├── run.py                 ← Orchestrator script
+            ├── align_with_standards.py
+            ├── check_status.py
+            ├── consolidate_results.py
+            ├── generate_report.py
+            ├── trigger_pipelines.py
+            └── upload_results.py
 ```
 
 ---

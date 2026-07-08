@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Security Report Agent — Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# Copy this file and customize for your environment.
+# All settings have sensible defaults. Only 'monitoring.org' and
+# 'monitoring.repos' are required.
+# ─────────────────────────────────────────────────────────────────────────────
+
+agent:
+  name: security-report-agent
+  version: 1.0.0
+
+# ── GitHub Connection ────────────────────────────────────────────────────────
+github:
+  url: https://eos2git.cec.lab.emc.com      # GitHub Enterprise base URL
+  token_env: GITHUB_TOKEN                     # Environment variable holding the PAT
+  verify_ssl: false                           # Set true for public GitHub, false for self-signed GHE
+
+# ── Monitoring ───────────────────────────────────────────────────────────────
+monitoring:
+  org: DCM                                    # GitHub organization to monitor
+  repos:                                      # Repositories to scan
+    - auto-onboarding-service-dtmi
+    # - connectivity-reporting-service
+    # - dcm-facade-service
+  schedule_minutes: 60                        # Run a scan cycle every N minutes
+  pr_states:                                  # Which PR states to scan
+    - open                                    #   open — currently open PRs
+
+# ── Scanning ─────────────────────────────────────────────────────────────────
+scanning:
+  clone: true                                 # Clone repos locally for scanning
+  tools:
+    grype: true                               # bd-scan — dependency CVE scanning
+    checkov: true                             # prisma-scan — IaC + secrets scanning
+
+# ── Auto-Fix ─────────────────────────────────────────────────────────────────
+# When enabled, the agent creates fix PRs for dependency vulnerabilities that
+# have known safe versions. Fix PRs are NEVER auto-merged — they always
+# require human review and approval.
+auto_fix:
+  enabled: true                               # Set false to disable auto-fix PRs
+  max_prs_per_cycle: 3                        # Max fix PRs created per scan cycle
+  severity_threshold: High                    # Only auto-fix Critical + High findings
+  supported_ecosystems:                       # Ecosystems the agent can patch
+    - go-module                               #   go.mod
+    - python                                  #   requirements.txt
+    - npm                                     #   package.json
+  branch_prefix: "security-fix/"              # Prefix for auto-fix branch names
+
+# ── Guardrails ───────────────────────────────────────────────────────────────
+# Safety rules that the agent ALWAYS respects. These cannot be overridden
+# at runtime.
+guardrails:
+  require_human_approval: true                # Fix PRs require manual review (NEVER auto-merge)
+  max_file_changes_per_pr: 5                  # Max files modified in a single fix PR
+  never_modify:                               # File patterns the agent must NEVER touch
+    - "*.md"
+    - "Makefile"
+    - "Jenkinsfile"
+    - "Dockerfile"
+    - ".github/*"
+  dry_run: false                              # true = scan + report only, no PRs/comments
+
+# ── Reporting ────────────────────────────────────────────────────────────────
+reporting:
+  output_dir: code-review-report              # Directory for JSON/MD reports
+  post_pr_comments: true                      # Post scan results as PR comments
+  comment_severity_threshold: Medium          # Only comment on Medium+ findings
