@@ -13,6 +13,8 @@ A comprehensive collection of **production-ready AI Agent Skills** with guides, 
 | 1 | [**Daily Standup Formatter**](skills/daily-standup-formatter/) | Formats daily updates into Slack/Teams-ready messages | Simple | Python 3.x only |
 | 2 | [**Email Reply Drafter**](skills/email-reply-drafter/) | Drafts professional or casual email replies using templates | Simple | Python 3.x only |
 | 3 | [**PDF Summarizer**](skills/pdf-summerizer/) | Extracts and summarizes PDFs with OCR, chunking, and LLM support | Advanced | Python 3.x + pypdf (+ optional: anthropic, tiktoken, tesseract) |
+| 4 | [**DCM Capability Updates Summary**](skills/dcm-capability-updates-summary/) | Monitors DCM/dcm-workspace repo, analyzes Markdown changes, sends summary to Teams webhook | Medium | Python 3.x + requests |
+| 5 | [**Stale Branch & PR Auditor**](skills/stale-branch-and-pr-auditor/) | Audits old/stale pull requests and branches, notifies owners, and keeps the repository clean | Medium | Python 3.x + requests |
 
 ---
 
@@ -45,26 +47,43 @@ agent-skills-resources/
     │       ├── professional.txt       ← Professional tone template
     │       └── casual.txt             ← Casual tone template
     │
-    └── pdf-summerizer/                ── Skill 3
+    ├── pdf-summerizer/                ── Skill 3
+    │   ├── SKILL.md                   ← Agent instructions
+    │   ├── README.md                  ← Human documentation
+    │   ├── pdf_summarizer.py          ← Interactive standalone CLI
+    │   ├── requirements.txt           ← Python dependencies
+    │   ├── .env.example               ← API key config template
+    │   ├── scripts/
+    │   │   ├── summarize_pdf.py       ← Master orchestrator
+    │   │   ├── extract_text.py        ← Text extraction + OCR fallback
+    │   │   ├── chunker.py            ← Token-aware chunking
+    │   │   ├── llm_summarizer.py      ← Claude API integration
+    │   │   └── ocr_extractor.py       ← Tesseract OCR
+    │   ├── templates/                 ← Output format templates
+    │   │   ├── brief.txt
+    │   │   ├── detailed.txt
+    │   │   ├── bullet_points.txt
+    │   │   └── qa.txt
+    │   └── references/                ← Knowledge base
+    │       ├── summarization_guide.md
+    │       └── chunking_strategies.md
+    │
+    ├── dcm-capability-updates-summary/ ── Skill 4
+    │   ├── skill.yaml                 ← Skill metadata
+    │   ├── SKILL.md                   ← Agent instructions
+    │   ├── README.md                  ← Human documentation
+    │   ├── requirements.txt           ← Python dependencies
+    │   ├── config/
+    │   │   └── .env.example           ← Configuration template
+    │   └── scripts/
+    │       └── run.py                 ← Core tracking and notifier orchestrator script
+    │
+    └── stale-branch-and-pr-auditor/   ── Skill 5
+        ├── skill.yaml                 ← Skill metadata
         ├── SKILL.md                   ← Agent instructions
         ├── README.md                  ← Human documentation
-        ├── pdf_summarizer.py          ← Interactive standalone CLI
-        ├── requirements.txt           ← Python dependencies
-        ├── .env.example               ← API key config template
-        ├── scripts/
-        │   ├── summarize_pdf.py       ← Master orchestrator
-        │   ├── extract_text.py        ← Text extraction + OCR fallback
-        │   ├── chunker.py            ← Token-aware chunking
-        │   ├── llm_summarizer.py      ← Claude API integration
-        │   └── ocr_extractor.py       ← Tesseract OCR
-        ├── templates/                 ← Output format templates
-        │   ├── brief.txt
-        │   ├── detailed.txt
-        │   ├── bullet_points.txt
-        │   └── qa.txt
-        └── references/                ← Knowledge base
-            ├── summarization_guide.md
-            └── chunking_strategies.md
+        └── scripts/
+            └── run.py                 ← Auditor implementation script
 ```
 
 ---
