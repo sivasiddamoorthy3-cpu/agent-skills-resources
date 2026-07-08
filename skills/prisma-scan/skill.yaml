@@ -1,0 +1,19 @@
+name: prisma-scan
+version: 1.0.0
+description: Scan repositories, files, or container images locally for security vulnerabilities, misconfigurations, and secrets using checkov. No server credentials needed. Shows prioritized findings, investigates specific issues, recommends remediation.
+author: divaky
+role: engineering
+domain: security
+tags:
+  - checkov
+  - prisma-cloud
+  - vulnerability-scanning
+  - security
+  - container-scanning
+  - secret-detection
+  - iac-scanning
+  - local-scanning
+dependencies: []
+status: draft
+created: 2026-04-15
+updated: 2026-04-15

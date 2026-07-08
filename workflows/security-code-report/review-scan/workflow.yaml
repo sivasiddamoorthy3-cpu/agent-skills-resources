@@ -1,0 +1,19 @@
+name: review-scan
+version: 1.0.0
+description: Full code review with local security scanning — clones repo, runs grype (bd-scan) + checkov (prisma-scan), generates unified report
+author: system
+role: engineering
+domain: engineering
+tags:
+  - code-review
+  - security-scan
+  - grype
+  - checkov
+  - bd-scan
+  - prisma-scan
+  - vulnerability
+  - workflow
+steps: []
+status: active
+created: 2026-04-21
+updated: 2026-04-21

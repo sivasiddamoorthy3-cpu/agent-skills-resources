@@ -1,0 +1,16 @@
+name: review-code
+version: 1.0.0
+description: Run GitHub API-based code review for repositories — fetches real data (files, PRs, commits) and generates reports
+author: system
+role: engineering
+domain: engineering
+tags:
+  - code-review
+  - github
+  - security
+  - code-quality
+  - workflow
+steps: []
+status: active
+created: 2026-04-21
+updated: 2026-04-21

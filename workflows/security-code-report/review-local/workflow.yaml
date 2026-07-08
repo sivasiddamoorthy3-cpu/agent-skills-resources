@@ -1,0 +1,18 @@
+name: review-local
+version: 1.0.0
+description: Code review with security scanning on an already-cloned local repository — runs grype + checkov without cloning
+author: system
+role: engineering
+domain: engineering
+tags:
+  - code-review
+  - local-scan
+  - grype
+  - checkov
+  - bd-scan
+  - prisma-scan
+  - workflow
+steps: []
+status: active
+created: 2026-04-21
+updated: 2026-04-21

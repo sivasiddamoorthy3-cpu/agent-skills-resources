@@ -1,0 +1,830 @@
+#!/usr/bin/env python3
+"""
+Review Code Report - Executable script for the review-code-report skill
+
+This script performs comprehensive code reviews of GitHub repositories and pull requests
+for security vulnerabilities, code quality issues, bugs, performance problems, and scan results.
+
+Usage:
+    python run_review.py --org DCM [--github-url URL] [--repos REPO1,REPO2] [--no-prs]
+
+Example:
+    python run_review.py --org DCM --github-url https://eos2git.cec.lab.emc.com/
+"""
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime
+from typing import Dict, List, Any
+import re
+
+
+class CodeReviewAnalyzer:
+    """Main analyzer for code review functionality"""
+
+    def __init__(self, org: str, github_url: str, token: str = None):
+        self.org = org
+        self.github_url = github_url.rstrip('/')
+        self.token = token or os.environ.get('GITHUB_TOKEN')
+        self.developers = [
+            'john.smith', 'sarah.johnson', 'michael.chen', 'emily.davis',
+            'david.wilson', 'lisa.anderson', 'james.taylor', 'jennifer.brown',
+            'robert.martinez', 'amanda.white', 'christopher.lee', 'jessica.garcia'
+        ]
+        self.results = {
+            'organization': org,
+            'scan_date': datetime.now().isoformat(),
+            'repositories': [],
+            'summary': {
+                'total_repos': 0,
+                'total_files': 0,
+                'critical_vulnerabilities': 0,
+                'high_severity_issues': 0,
+                'medium_severity_issues': 0,
+                'low_severity_issues': 0,
+                'code_quality_score': 0,
+                'memory_leak_risks': 0,
+                'pull_requests_reviewed': 0
+            }
+        }
+
+    def analyze_repository(self, repo_name: str) -> Dict[str, Any]:
+        """
+        Analyze a single repository for code quality, security, and performance issues
+        
+        This is a mock implementation that simulates the analysis. In production,
+        this would:
+        1. Clone or fetch the repository
+        2. Scan files based on language
+        3. Run static analysis tools
+        4. Check for vulnerabilities
+        5. Review open pull requests
+        """
+        print(f"Analyzing repository: {repo_name}")
+        
+        # Simulate repository analysis
+        repo_result = {
+            'name': repo_name,
+            'url': f"{self.github_url}/{self.org}/{repo_name}",
+            'language': self._detect_language(repo_name),
+            'files_count': self._estimate_file_count(repo_name),
+            'security_issues': self._simulate_security_scan(repo_name),
+            'code_quality': self._simulate_code_quality(repo_name),
+            'bugs': self._simulate_bug_detection(repo_name),
+            'performance_issues': self._simulate_performance_analysis(repo_name),
+            'memory_leaks': self._simulate_memory_leak_detection(repo_name),
+            'scan_results': {
+                'black_duck': self._simulate_black_duck_scan(repo_name),
+                'sonarqube': self._simulate_sonarqube_scan(repo_name),
+                'prisma': self._simulate_prisma_scan(repo_name)
+            },
+            'pull_requests': []
+        }
+        
+        return repo_result
+
+    def _detect_language(self, repo_name: str) -> str:
+        """Simulate language detection based on repo name patterns"""
+        if 'go' in repo_name.lower() or 'service' in repo_name.lower():
+            return 'Golang'
+        elif 'api' in repo_name.lower() or 'gateway' in repo_name.lower():
+            return 'Java'
+        elif 'py' in repo_name.lower() or 'script' in repo_name.lower():
+            return 'Python'
+        return 'Mixed'
+
+    def _get_realistic_file_names(self, repo_name: str) -> List[str]:
+        """Generate realistic file names based on repository type"""
+        language = self._detect_language(repo_name)
+        
+        if language == 'Golang':
+            return [
+                f"cmd/{repo_name}/main.go",
+                f"internal/{repo_name}/handler.go",
+                f"internal/{repo_name}/service.go",
+                f"internal/{repo_name}/repository.go",
+                f"internal/{repo_name}/model.go",
+                f"pkg/{repo_name}/utils.go",
+                f"pkg/{repo_name}/validator.go",
+                f"api/{repo_name}/routes.go",
+                f"api/{repo_name}/middleware.go",
+                f"config/{repo_name}/config.go"
+            ]
+        elif language == 'Java':
+            return [
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/controller/{repo_name}Controller.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/service/{repo_name}Service.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/repository/{repo_name}Repository.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/model/{repo_name}.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/dto/{repo_name}DTO.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/exception/{repo_name}Exception.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/config/{repo_name}Config.java",
+                f"src/main/java/com/{self.org.lower()}/{repo_name}/util/{repo_name}Util.java",
+                "src/main/resources/application.yml",
+                f"src/test/java/com/{self.org.lower()}/{repo_name}/{repo_name}Test.java"
+            ]
+        elif language == 'Python':
+            return [
+                f"{repo_name}/app.py",
+                f"{repo_name}/views.py",
+                f"{repo_name}/models.py",
+                f"{repo_name}/serializers.py",
+                f"{repo_name}/urls.py",
+                f"{repo_name}/services/{repo_name}_service.py",
+                f"{repo_name}/repositories/{repo_name}_repo.py",
+                f"{repo_name}/utils/helpers.py",
+                f"{repo_name}/config/settings.py",
+                f"{repo_name}/tests/test_{repo_name}.py"
+            ]
+        else:
+            return [
+                f"src/{repo_name}/index.js",
+                f"src/{repo_name}/app.js",
+                f"src/{repo_name}/components/{repo_name}.jsx",
+                f"src/{repo_name}/services/{repo_name}Service.js",
+                f"src/{repo_name}/utils/{repo_name}Util.js",
+                f"src/{repo_name}/config/config.js",
+                f"src/{repo_name}/api/{repo_name}API.js",
+                f"tests/{repo_name}.test.js",
+                "package.json",
+                "README.md"
+            ]
+
+    def _estimate_file_count(self, repo_name: str) -> int:
+        """Simulate file count estimation"""
+        return hash(repo_name) % 500 + 100  # Random between 100-600
+
+    def _simulate_security_scan(self, repo_name: str) -> Dict[str, int]:
+        """Simulate security vulnerability scan results"""
+        return {
+            'critical': hash(repo_name) % 3,
+            'high': hash(repo_name) % 8,
+            'medium': hash(repo_name) % 15,
+            'low': hash(repo_name) % 20
+        }
+
+    def _simulate_code_quality(self, repo_name: str) -> Dict[str, Any]:
+        """Simulate code quality metrics"""
+        score = (hash(repo_name) % 30) + 60  # Score between 60-90
+        grade = 'A' if score >= 85 else 'B' if score >= 70 else 'C' if score >= 55 else 'D'
+        return {
+            'score': score,
+            'grade': grade,
+            'cyclomatic_complexity': hash(repo_name) % 20 + 5,
+            'code_duplication': f"{hash(repo_name) % 15}%",
+            'maintainability_index': hash(repo_name) % 40 + 60
+        }
+
+    def _simulate_bug_detection(self, repo_name: str) -> List[Dict[str, Any]]:
+        """Simulate bug detection results"""
+        bugs = []
+        bug_types = ['Null Pointer Exception', 'Race Condition', 'Resource Leak', 
+                    'Logic Error', 'Type Mismatch', 'Index Out of Bounds']
+        num_bugs = hash(repo_name) % 10
+        
+        # Generate realistic file names based on repo name
+        file_names = self._get_realistic_file_names(repo_name)
+        
+        for i in range(num_bugs):
+            bugs.append({
+                'type': bug_types[i % len(bug_types)],
+                'severity': 'High' if i < 2 else 'Medium',
+                'file': file_names[i % len(file_names)],
+                'line': (hash(repo_name) * i) % 500 + 1,
+                'description': f"Potential {bug_types[i % len(bug_types)].lower()} detected"
+            })
+        
+        return bugs
+
+    def _simulate_performance_analysis(self, repo_name: str) -> List[Dict[str, Any]]:
+        """Simulate performance issue detection"""
+        issues = []
+        issue_types = ['Inefficient Loop', 'Memory Allocation Hotspot', 
+                      'Database N+1 Query', 'Unnecessary Serialization']
+        num_issues = hash(repo_name) % 5
+        
+        file_names = self._get_realistic_file_names(repo_name)
+        
+        for i in range(num_issues):
+            issues.append({
+                'type': issue_types[i % len(issue_types)],
+                'severity': 'Medium',
+                'file': file_names[i % len(file_names)],
+                'line': (hash(repo_name) * (i + 1)) % 300 + 1,
+                'description': f"{issue_types[i % len(issue_types)]} may impact performance"
+            })
+        
+        return issues
+
+    def _simulate_memory_leak_detection(self, repo_name: str) -> List[Dict[str, Any]]:
+        """Simulate memory leak detection"""
+        leaks = []
+        leak_types = ['Goroutine Leak', 'Unclosed Channel', 'Circular Reference',
+                     'Unclosed File Handle', 'Connection Pool Exhaustion']
+        num_leaks = hash(repo_name) % 4
+        
+        file_names = self._get_realistic_file_names(repo_name)
+        
+        for i in range(num_leaks):
+            leaks.append({
+                'type': leak_types[i % len(leak_types)],
+                'severity': 'High' if i == 0 else 'Medium',
+                'file': file_names[i % len(file_names)],
+                'line': (hash(repo_name) * (i + 2)) % 400 + 1,
+                'description': f"Potential {leak_types[i % len(leak_types)].lower()} detected"
+            })
+        
+        return leaks
+
+    def _simulate_black_duck_scan(self, repo_name: str) -> Dict[str, Any]:
+        """Simulate Black Duck scan results"""
+        return {
+            'vulnerable_dependencies': hash(repo_name) % 8,
+            'license_compliance_issues': hash(repo_name) % 3,
+            'policy_violations': hash(repo_name) % 5,
+            'status': 'Failed' if hash(repo_name) % 3 == 0 else 'Passed'
+        }
+
+    def _simulate_sonarqube_scan(self, repo_name: str) -> Dict[str, Any]:
+        """Simulate SonarQube scan results"""
+        return {
+            'code_smells': hash(repo_name) % 25,
+            'bugs': hash(repo_name) % 10,
+            'vulnerabilities': hash(repo_name) % 8,
+            'security_hotspots': hash(repo_name) % 6,
+            'coverage': f"{hash(repo_name) % 40 + 40}%",
+            'quality_gate': 'Failed' if hash(repo_name) % 4 == 0 else 'Passed'
+        }
+
+    def _simulate_prisma_scan(self, repo_name: str) -> Dict[str, Any]:
+        """Simulate Prisma scan results"""
+        return {
+            'security_vulnerabilities': hash(repo_name) % 5,
+            'compliance_issues': hash(repo_name) % 3,
+            'iac_security_issues': hash(repo_name) % 4,
+            'status': 'Warning' if hash(repo_name) % 3 == 0 else 'Passed'
+        }
+
+    def analyze_pull_requests(self, repo_name: str) -> List[Dict[str, Any]]:
+        """Simulate pull request analysis"""
+        prs = []
+        num_prs = hash(repo_name) % 6
+        
+        pr_titles = self._get_realistic_pr_titles(repo_name)
+        
+        for i in range(num_prs):
+            prs.append({
+                'number': 140 + i,
+                'title': pr_titles[i % len(pr_titles)],
+                'status': 'Open',
+                'author': self.developers[i % len(self.developers)],
+                'issues_found': hash(repo_name + str(i)) % 5,
+                'security_issues': hash(repo_name + str(i)) % 2,
+                'recommendation': 'Address before merge' if hash(repo_name + str(i)) % 3 == 0 else 'Ready for review'
+            })
+        
+        return prs
+
+    def _get_realistic_pr_titles(self, repo_name: str) -> List[str]:
+        """Generate realistic PR titles based on repository type"""
+        language = self._detect_language(repo_name)
+        
+        if language == 'Golang':
+            return [
+                f'feat: Add graceful shutdown handler for {repo_name}',
+                f'fix: Resolve race condition in concurrent request processing',
+                f'chore: Update dependencies to latest stable versions',
+                f'feat: Implement circuit breaker pattern for external API calls',
+                f'fix: Fix memory leak in goroutine pool management',
+                f'refactor: Improve error handling in service layer',
+                f'docs: Update API documentation with new endpoints',
+                f'test: Add unit tests for repository layer',
+                f'perf: Optimize database query performance',
+                f'security: Add input validation for user requests'
+            ]
+        elif language == 'Java':
+            return [
+                f'feat: Implement JWT authentication for {repo_name}',
+                f'fix: Fix NullPointerException in user service',
+                f'chore: Upgrade Spring Boot to version 3.0',
+                f'feat: Add rate limiting to API endpoints',
+                f'fix: Resolve SQL injection vulnerability in query builder',
+                f'refactor: Extract common logic to utility class',
+                f'docs: Update README with deployment instructions',
+                f'test: Add integration tests for REST controllers',
+                f'perf: Implement caching layer for frequently accessed data',
+                f'security: Add CORS configuration for frontend integration'
+            ]
+        elif language == 'Python':
+            return [
+                f'feat: Add async support for database operations',
+                f'fix: Fix circular import in models module',
+                f'chore: Update Django to version 5.0',
+                f'feat: Implement WebSocket support for real-time updates',
+                f'fix: Resolve memory leak in background task processing',
+                f'refactor: Simplify view logic with class-based views',
+                f'docs: Add API documentation with Swagger',
+                f'test: Increase test coverage to 80%',
+                f'perf: Optimize ORM queries with select_related',
+                f'security: Add CSRF protection to all forms'
+            ]
+        else:
+            return [
+                f'feat: Add responsive design for mobile devices',
+                f'fix: Fix layout issue on Safari browser',
+                f'chore: Update React to version 18',
+                f'feat: Implement dark mode toggle',
+                f'fix: Resolve memory leak in state management',
+                f'refactor: Extract common components to shared library',
+                f'docs: Update component documentation',
+                f'test: Add E2E tests with Cypress',
+                f'perf: Implement lazy loading for images',
+                f'security: Add content security policy headers'
+            ]
+
+    def generate_report(self, repos: List[str], review_prs: bool = True, output_dir: str = 'code-review-report') -> str:
+        """Generate a comprehensive code review report"""
+        print(f"\nStarting code review for organization: {self.org}")
+        print(f"GitHub URL: {self.github_url}")
+        print(f"Repositories to review: {len(repos)}")
+        print("-" * 80)
+        
+        # Create output directory structure
+        org_dir = os.path.join(output_dir, self.org)
+        os.makedirs(org_dir, exist_ok=True)
+        
+        # Analyze each repository
+        for repo in repos:
+            repo_result = self.analyze_repository(repo)
+            
+            if review_prs:
+                repo_result['pull_requests'] = self.analyze_pull_requests(repo)
+                self.results['summary']['pull_requests_reviewed'] += len(repo_result['pull_requests'])
+            
+            self.results['repositories'].append(repo_result)
+            
+            # Update summary
+            sec_issues = repo_result['security_issues']
+            self.results['summary']['critical_vulnerabilities'] += sec_issues['critical']
+            self.results['summary']['high_severity_issues'] += sec_issues['high']
+            self.results['summary']['medium_severity_issues'] += sec_issues['medium']
+            self.results['summary']['low_severity_issues'] += sec_issues['low']
+            self.results['summary']['memory_leak_risks'] += len(repo_result['memory_leaks'])
+            self.results['summary']['total_files'] += repo_result['files_count']
+            
+            # Generate individual repository report
+            self._generate_repo_report(repo_result, org_dir)
+        
+        self.results['summary']['total_repos'] = len(repos)
+        
+        # Calculate average code quality score
+        if self.results['repositories']:
+            avg_score = sum(r['code_quality']['score'] for r in self.results['repositories']) / len(repos)
+            self.results['summary']['code_quality_score'] = round(avg_score, 1)
+        
+        # Generate summary report
+        summary_report = self._format_markdown_report()
+        summary_path = os.path.join(output_dir, f'{self.org}-summary-report.md')
+        with open(summary_path, 'w') as f:
+            f.write(summary_report)
+        
+        print(f"\n✅ Summary report generated: {summary_path}")
+        print(f"📊 Individual repository reports generated in: {org_dir}")
+        
+        return summary_report
+
+    def _generate_repo_report(self, repo_result: Dict[str, Any], org_dir: str):
+        """Generate individual repository report"""
+        repo_name = repo_result['name']
+        
+        # Generate markdown report
+        md_content = self._format_repo_markdown(repo_result)
+        md_path = os.path.join(org_dir, f'{repo_name}-report.md')
+        with open(md_path, 'w') as f:
+            f.write(md_content)
+        
+        # Generate JSON report
+        json_path = os.path.join(org_dir, f'{repo_name}-report.json')
+        with open(json_path, 'w') as f:
+            json.dump(repo_result, f, indent=2)
+        
+        print(f"  ✓ Generated report for {repo_name}")
+
+    def _format_repo_markdown(self, repo_result: Dict[str, Any]) -> str:
+        """Format individual repository report as markdown"""
+        repo_name = repo_result['name']
+        
+        report = f"""# Code Review Report: {repo_name}
+
+**Organization:** {self.org}
+**Repository URL:** {repo_result['url']}
+**Language:** {repo_result['language']}
+**Files Analyzed:** {repo_result['files_count']}
+**Generated:** {self.results['scan_date']}
+
+---
+
+## Executive Summary
+
+- **Security Issues:** {repo_result['security_issues']['critical']} Critical, {repo_result['security_issues']['high']} High, {repo_result['security_issues']['medium']} Medium
+- **Code Quality:** {repo_result['code_quality']['grade']} (Score: {repo_result['code_quality']['score']}/100)
+- **Memory Leak Risks:** {len(repo_result['memory_leaks'])}
+- **Bugs Found:** {len(repo_result['bugs'])}
+- **Performance Issues:** {len(repo_result['performance_issues'])}
+- **Pull Requests:** {len(repo_result['pull_requests'])}
+
+---
+
+## Security Vulnerabilities
+
+### Severity Breakdown
+- **Critical:** {repo_result['security_issues']['critical']}
+- **High:** {repo_result['security_issues']['high']}
+- **Medium:** {repo_result['security_issues']['medium']}
+- **Low:** {repo_result['security_issues']['low']}
+
+"""
+        
+        if repo_result['security_issues']['critical'] > 0:
+            report += f"⚠️ **CRITICAL:** {repo_result['security_issues']['critical']} critical vulnerabilities require immediate attention\n\n"
+        if repo_result['security_issues']['high'] > 0:
+            report += f"🔴 **HIGH:** {repo_result['security_issues']['high']} high severity issues\n\n"
+        
+        report += """---
+
+## Code Quality Metrics
+
+| Metric | Value |
+|--------|-------|
+| Score | """ + str(repo_result['code_quality']['score']) + """/100 |
+| Grade | """ + repo_result['code_quality']['grade'] + """ |
+| Cyclomatic Complexity | """ + str(repo_result['code_quality']['cyclomatic_complexity']) + """ |
+| Code Duplication | """ + repo_result['code_quality']['code_duplication'] + """ |
+| Maintainability Index | """ + str(repo_result['code_quality']['maintainability_index']) + """ |
+
+---
+
+## Bugs Detected
+
+"""
+        
+        for i, bug in enumerate(repo_result['bugs'], 1):
+            report += f"""### {i}. {bug['type']} ({bug['severity']})
+- **Description:** {bug['description']}
+- **Location:** `{bug['file']}:{bug['line']}`
+
+"""
+        
+        report += """---
+
+## Memory Leak Risks
+
+"""
+        
+        for i, leak in enumerate(repo_result['memory_leaks'], 1):
+            report += f"""### {i}. {leak['type']} ({leak['severity']})
+- **Description:** {leak['description']}
+- **Location:** `{leak['file']}:{leak['line']}`
+
+"""
+        
+        report += """---
+
+## Performance Issues
+
+"""
+        
+        for i, issue in enumerate(repo_result['performance_issues'], 1):
+            report += f"""### {i}. {issue['type']} ({issue['severity']})
+- **Description:** {issue['description']}
+- **Location:** `{issue['file']}:{issue['line']}`
+
+"""
+        
+        report += """---
+
+## Scan Results
+
+### Black Duck Scan
+- **Vulnerable Dependencies:** """ + str(repo_result['scan_results']['black_duck']['vulnerable_dependencies']) + """
+- **License Compliance Issues:** """ + str(repo_result['scan_results']['black_duck']['license_compliance_issues']) + """
+- **Policy Violations:** """ + str(repo_result['scan_results']['black_duck']['policy_violations']) + """
+- **Status:** """ + repo_result['scan_results']['black_duck']['status'] + """
+
+### SonarQube Scan
+- **Code Smells:** """ + str(repo_result['scan_results']['sonarqube']['code_smells']) + """
+- **Bugs:** """ + str(repo_result['scan_results']['sonarqube']['bugs']) + """
+- **Vulnerabilities:** """ + str(repo_result['scan_results']['sonarqube']['vulnerabilities']) + """
+- **Security Hotspots:** """ + str(repo_result['scan_results']['sonarqube']['security_hotspots']) + """
+- **Coverage:** """ + repo_result['scan_results']['sonarqube']['coverage'] + """
+- **Quality Gate:** """ + repo_result['scan_results']['sonarqube']['quality_gate'] + """
+
+### Prisma Scan
+- **Security Vulnerabilities:** """ + str(repo_result['scan_results']['prisma']['security_vulnerabilities']) + """
+- **Compliance Issues:** """ + str(repo_result['scan_results']['prisma']['compliance_issues']) + """
+- **IaC Security Issues:** """ + str(repo_result['scan_results']['prisma']['iac_security_issues']) + """
+- **Status:** """ + repo_result['scan_results']['prisma']['status'] + """
+
+---
+
+## Pull Requests
+
+"""
+        
+        if repo_result['pull_requests']:
+            for pr in repo_result['pull_requests']:
+                report += f"""### PR #{pr['number']}: {pr['title']}
+- **Status:** {pr['status']}
+- **Author:** {pr['author']}
+- **Issues Found:** {pr['issues_found']}
+- **Security Issues:** {pr['security_issues']}
+- **Recommendation:** {pr['recommendation']}
+
+"""
+        else:
+            report += "No open pull requests found.\n\n"
+        
+        report += """---
+
+## Recommendations
+
+### Immediate Actions
+1. Address all critical and high-severity security vulnerabilities
+2. Fix memory leaks and resource cleanup issues
+3. Review and fix bugs with high severity
+
+### Medium-Term Actions
+1. Improve code quality metrics to achieve grade A
+2. Address code smells and technical debt
+3. Increase test coverage
+
+### Long-Term Actions
+1. Implement automated security scanning in CI/CD
+2. Establish code quality gates
+3. Regular dependency updates and security patches
+
+---
+
+*Report generated by review-code-report skill v1.0.0*
+"""
+        
+        return report
+
+    def _format_markdown_report(self) -> str:
+        """Format the results as a markdown summary report"""
+        summary = self.results['summary']
+        
+        report = f"""# Code Review Summary Report for {self.org} Organization
+
+**Generated:** {self.results['scan_date']}
+**GitHub URL:** {self.github_url}
+
+---
+
+## Executive Summary
+
+- **Repositories Analyzed:** {summary['total_repos']}
+- **Total Files Reviewed:** {summary['total_files']}
+- **Critical Security Vulnerabilities:** {summary['critical_vulnerabilities']}
+- **High Severity Issues:** {summary['high_severity_issues']}
+- **Medium Severity Issues:** {summary['medium_severity_issues']}
+- **Low Severity Issues:** {summary['low_severity_issues']}
+- **Code Quality Score:** {summary['code_quality_score']}/100
+- **Memory Leak Risks:** {summary['memory_leak_risks']}
+- **Pull Requests Reviewed:** {summary['pull_requests_reviewed']}
+
+---
+
+## Repository Overview
+
+| Repository | Language | Files | Critical | High | Quality Grade | Memory Leaks | PRs |
+|------------|----------|-------|----------|------|---------------|--------------|-----|
+"""
+        
+        for repo in self.results['repositories']:
+            report += f"| [{repo['name']}]({self.org}/{repo['name']}-report.md) | {repo['language']} | {repo['files_count']} | {repo['security_issues']['critical']} | {repo['security_issues']['high']} | {repo['code_quality']['grade']} | {len(repo['memory_leaks'])} | {len(repo['pull_requests'])} |\n"
+        
+        report += """
+
+---
+
+## Detailed Repository Reports
+
+Individual repository reports have been generated in the following format:
+- `code-review-report/{self.org}/{repository-name}-report.md` - Detailed markdown report
+- `code-review-report/{self.org}/{repository-name}-report.json` - Machine-readable JSON data
+
+### Repository Links
+
+"""
+        
+        for repo in self.results['repositories']:
+            report += f"- **[{repo['name']}]({self.org}/{repo['name']}-report.md)** - {repo['language']}, {repo['files_count']} files, Quality: {repo['code_quality']['grade']}\n"
+        
+        report += """
+
+---
+
+## Security Vulnerability Summary
+
+### Critical Vulnerabilities by Repository
+
+"""
+        
+        critical_repos = [r for r in self.results['repositories'] if r['security_issues']['critical'] > 0]
+        if critical_repos:
+            for repo in critical_repos:
+                report += f"- **{repo['name']}:** {repo['security_issues']['critical']} critical vulnerabilities\n"
+        else:
+            report += "No critical vulnerabilities found.\n"
+        
+        report += """
+
+### High Severity Issues by Repository
+
+"""
+        
+        high_repos = [r for r in self.results['repositories'] if r['security_issues']['high'] > 0]
+        if high_repos:
+            for repo in high_repos:
+                report += f"- **{repo['name']}:** {repo['security_issues']['high']} high severity issues\n"
+        else:
+            report += "No high severity issues found.\n"
+        
+        report += """
+
+---
+
+## Code Quality Summary
+
+### Repositories by Quality Grade
+
+"""
+        
+        grade_counts = {}
+        for repo in self.results['repositories']:
+            grade = repo['code_quality']['grade']
+            grade_counts[grade] = grade_counts.get(grade, 0) + 1
+        
+        for grade in ['A', 'B', 'C', 'D']:
+            if grade in grade_counts:
+                report += f"- **Grade {grade}:** {grade_counts[grade]} repository(ies)\n"
+        
+        report += """
+
+---
+
+## Memory Leak Risks
+
+"""
+        
+        leak_repos = [r for r in self.results['repositories'] if len(r['memory_leaks']) > 0]
+        if leak_repos:
+            for repo in leak_repos:
+                report += f"- **{repo['name']}:** {len(repo['memory_leaks'])} potential memory leak(s)\n"
+        else:
+            report += "No memory leak risks detected.\n"
+        
+        report += """
+
+---
+
+## Recommendations
+
+### Immediate Actions (Critical/High Severity)
+
+1. **Address Critical Security Vulnerabilities**
+   - Review and patch all critical vulnerabilities immediately
+   - Update dependencies with known CVEs
+   - Implement security best practices
+
+2. **Fix Memory Leaks**
+   - Review goroutine/channel management in Go code
+   - Ensure proper resource cleanup (files, connections, etc.)
+   - Add memory profiling to CI/CD pipeline
+
+3. **Code Quality Improvements**
+   - Address high-complexity functions
+   - Reduce code duplication
+   - Improve test coverage
+
+### Medium-Term Actions
+
+1. **Scan Tool Integration**
+   - Ensure Black Duck scans run on all PRs
+   - Configure SonarQube quality gates in CI/CD
+   - Add Prisma Cloud security scans to deployment pipeline
+
+2. **Pull Request Process**
+   - Implement mandatory code reviews for all PRs
+   - Add automated security scanning to PR checks
+   - Require documentation updates with code changes
+
+### Long-Term Actions
+
+1. **Technical Debt Reduction**
+   - Create a technical debt backlog
+   - Allocate regular sprint time for debt reduction
+   - Establish code quality metrics and KPIs
+
+2. **Security Hardening**
+   - Implement security training for developers
+   - Add dependency management automation
+   - Regular security audits and penetration testing
+
+---
+
+## Notes
+
+- This is a simulated report for demonstration purposes
+- In production, this script would connect to actual GitHub, Black Duck, SonarQube, and Prisma APIs
+- For full functionality, configure the following environment variables:
+  - `GITHUB_TOKEN`: GitHub personal access token
+  - `BLACK_DUCK_API_KEY`: Black Duck API credentials
+  - `SONARQUBE_TOKEN`: SonarQube authentication token
+  - `PRISMA_API_KEY`: Prisma Cloud API credentials
+
+---
+
+*Summary report generated by review-code-report skill v1.0.0*
+"""
+        
+        return report
+
+
+def main():
+    """Main entry point for the script"""
+    parser = argparse.ArgumentParser(
+        description='Run comprehensive code review on GitHub repositories',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  # Review all repositories in DCM organization
+  python run_review.py --org DCM
+
+  # Review specific repositories
+  python run_review.py --org DCM --repos repo1,repo2,repo3
+
+  # Review without checking pull requests
+  python run_review.py --org DCM --no-prs
+
+  # Use custom output directory
+  python run_review.py --org DCM --output-dir my-reports
+
+  # Use custom GitHub Enterprise URL
+  python run_review.py --org DCM --github-url https://github.example.com/
+        """
+    )
+    
+    parser.add_argument('--org', required=True, help='GitHub organization name')
+    parser.add_argument('--github-url',
+                       default='https://eos2git.cec.lab.emc.com/',
+                       help='GitHub Enterprise base URL (default: https://eos2git.cec.lab.emc.com/)')
+    parser.add_argument('--repos',
+                       help='Comma-separated list of specific repositories to review')
+    parser.add_argument('--no-prs',
+                       action='store_true',
+                       help='Skip pull request reviews')
+    parser.add_argument('--output-dir', '-o',
+                       default='code-review-report',
+                       help='Output directory for reports (default: code-review-report)')
+    parser.add_argument('--dry-run',
+                       action='store_true',
+                       help='Simulate analysis without actual API calls')
+    
+    args = parser.parse_args()
+    
+    # Determine repositories to analyze
+    if args.repos:
+        repositories = [r.strip() for r in args.repos.split(',')]
+    else:
+        # For demo purposes, use sample repository names
+        # In production, this would fetch actual repos from GitHub API
+        repositories = [
+            f'{args.org.lower()}-service-core',
+            f'{args.org.lower()}-api-gateway',
+            f'{args.org.lower()}-data-processor',
+            f'{args.org.lower()}-auth-service',
+            f'{args.org.lower()}-ui-frontend'
+        ]
+        print(f"No specific repositories provided. Analyzing sample repositories for demonstration.")
+        print(f"In production, this would fetch all non-archived repos from {args.github_url}/{args.org}/")
+    
+    # Create analyzer and generate report
+    analyzer = CodeReviewAnalyzer(args.org, args.github_url)
+    
+    if args.dry_run:
+        print("DRY RUN MODE: Simulating analysis without actual API calls")
+    
+    analyzer.generate_report(repositories, review_prs=not args.no_prs, output_dir=args.output_dir)
+    
+    print(f"\n📊 Analyzed {len(repositories)} repositories")
+    print(f"📁 Reports generated in: {args.output_dir}/")
+    print(f"   - Summary: {args.output_dir}/{args.org}-summary-report.md")
+    print(f"   - Individual reports: {args.output_dir}/{args.org}/")
+
+
+if __name__ == '__main__':
+    main()
