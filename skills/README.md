@@ -1,6 +1,6 @@
 # 🛠️ AI Agent Skills Collection
 
-A collection of **three production-ready AI Agent Skills** that follow the open Skills standard. Each skill can be:
+A collection of **five production-ready AI Agent Skills** that follow the open Skills standard. Each skill can be:
 
 - ✅ Run **standalone** from the command line (interactive CLI)
 - ✅ Run via **direct script** with CLI arguments (automation-friendly)
@@ -15,6 +15,8 @@ A collection of **three production-ready AI Agent Skills** that follow the open 
 | 1 | **Daily Standup Formatter** | `daily-standup-formatter/` | *"Format my standup for today"* | Converts updates into Slack/Teams-ready format |
 | 2 | **Email Reply Drafter** | `email-reply-drafter/` | *"Draft a professional reply to Sarah"* | Generates polished email replies in Professional or Casual tone |
 | 3 | **PDF Summarizer** | `pdf-summerizer/` | *"Summarize this PDF in bullet points"* | Extracts text from PDFs and generates structured summaries (Brief, Detailed, Bullets, Q&A) |
+| 4 | **DCM Capability Updates Summary** | `dcm-capability-updates-summary/` | *"Summarize the DCM repo updates"* | Monitors DCM/dcm-workspace repo, analyzes Markdown changes, sends summary to Teams webhook |
+| 5 | **Stale Branch & PR Auditor** | `stale-branch-and-pr-auditor/` | *"Audit stale branches and PRs"* | Audits old/stale pull requests and branches, notifies owners, and keeps the repository clean |
 
 ---
 
@@ -34,30 +36,34 @@ skills/
 │   ├── README.md                      ← Human documentation
 │   ├── email_drafter.py              ← Interactive standalone CLI
 │   ├── scripts/
-│   │   └── draft_email.py            ← Agent-callable script with CLI args
-│   └── templates/
-│       ├── professional.txt           ← Professional tone template
-│       └── casual.txt                 ← Casual tone template
-└── pdf-summerizer/
+│       └── draft_email.py            ← Agent-callable script with CLI args
+├── pdf-summerizer/
+│   ├── SKILL.md                       ← Agent instructions
+│   ├── README.md                      ← Human documentation
+│   ├── pdf_summarizer.py              ← Interactive standalone CLI
+│   ├── requirements.txt               ← Python dependencies
+│   ├── .env.example                   ← API key configuration template
+│   ├── scripts/
+│   │   ├── summarize_pdf.py           ← Master orchestrator
+│   │   ├── extract_text.py            ← PDF text extraction + OCR fallback
+│   │   ├── chunker.py                 ← Token-aware document splitting
+│   │   ├── llm_summarizer.py          ← Claude API integration
+│   │   └── ocr_extractor.py           ← Tesseract OCR for scanned PDFs
+├── dcm-capability-updates-summary/
+│   ├── skill.yaml                     ← Skill metadata
+│   ├── SKILL.md                       ← Agent instructions
+│   ├── README.md                      ← Human documentation
+│   ├── requirements.txt               ← Python dependencies
+│   ├── config/
+│   │   └── .env.example               ← Configuration template
+│   └── scripts/
+│       └── run.py                     ← Core tracking and notifier orchestrator script
+└── stale-branch-and-pr-auditor/
+    ├── skill.yaml                     ← Skill metadata
     ├── SKILL.md                       ← Agent instructions
     ├── README.md                      ← Human documentation
-    ├── pdf_summarizer.py              ← Interactive standalone CLI
-    ├── requirements.txt               ← Python dependencies
-    ├── .env.example                   ← API key configuration template
-    ├── scripts/
-    │   ├── summarize_pdf.py           ← Master orchestrator
-    │   ├── extract_text.py            ← PDF text extraction + OCR fallback
-    │   ├── chunker.py                 ← Token-aware document splitting
-    │   ├── llm_summarizer.py          ← Claude API integration
-    │   └── ocr_extractor.py           ← Tesseract OCR for scanned PDFs
-    ├── templates/
-    │   ├── brief.txt                  ← Brief summary template
-    │   ├── detailed.txt               ← Detailed summary template
-    │   ├── bullet_points.txt          ← Bullet points template
-    │   └── qa.txt                     ← Q&A format template
-    └── references/
-        ├── summarization_guide.md     ← Quality principles
-        └── chunking_strategies.md     ← Chunking best practices
+    └── scripts/
+        └── run.py                     ← Auditor implementation script
 ```
 
 ---
@@ -104,9 +110,15 @@ python skills/pdf-summerizer/scripts/summarize_pdf.py \
   --file "/path/to/document.pdf" \
   --format brief
 
-# PDF Text Extraction only
-python skills/pdf-summerizer/scripts/extract_text.py \
-  --file "/path/to/document.pdf" --json
+# DCM Capability Updates Summary
+python skills/dcm-capability-updates-summary/scripts/run.py \
+  --env-file skills/dcm-capability-updates-summary/config/.env \
+  --dry-run
+
+# Stale Branch & PR Auditor
+python skills/stale-branch-and-pr-auditor/scripts/run.py \
+  --days 30 \
+  --dry-run
 ```
 
 ### **Mode 3: AI Agent Mode**
@@ -117,12 +129,16 @@ Drop the skill folders into your agent's `/skills` directory and invoke them wit
 cp -r skills/daily-standup-formatter ~/.claude/skills/
 cp -r skills/email-reply-drafter ~/.claude/skills/
 cp -r skills/pdf-summerizer ~/.claude/skills/
+cp -r skills/dcm-capability-updates-summary ~/.claude/skills/
+cp -r skills/stale-branch-and-pr-auditor ~/.claude/skills/
 ```
 
 Then prompt naturally:
 > *"Format my standup. Yesterday I finished the API, today I'm building the dashboard, no blockers."*
 > *"Draft a casual email to Sarah saying I'll send the report by Friday."*
 > *"Summarize /path/to/report.pdf in bullet points."*
+> *"Summarize DCM workspace capability changes from the last 5 days."*
+> *"Audit stale pull requests and branches older than 30 days."*
 
 ---
 
@@ -135,6 +151,7 @@ Then prompt naturally:
 | **anthropic** | PDF Summarizer (LLM mode) | `pip install anthropic` — optional, heuristic fallback available |
 | **tiktoken** | PDF Summarizer (chunking) | `pip install tiktoken` — optional, word-based fallback available |
 | **tesseract + poppler** | PDF Summarizer (OCR) | System packages for scanned PDFs — optional |
+| **requests** | DCM Capability, Stale Branch | `pip install requests` |
 | **AI Agent Platform** | All (Mode 3 only) | Claude Code, Windsurf, Cursor, AnythingLLM, etc. |
 
 ---

@@ -1,0 +1,3 @@
+name: stale-branch-and-pr-auditor
+description: Scans GitHub Enterprise repositories for ALL open pull requests and ALL branches, classifies each by age severity (CRITICAL/HIGH/MEDIUM/LOW/RECENT/FRESH), presents clean summary tables, and interactively asks the user what to keep or remove. Supports single-repo, multi-repo, and org-wide scanning with human-in-the-loop guardrails.
+arguments: "[--org ORG] [--repo ORG/REPO] [--repos r1,r2] [--all-repos] [--stale-days N] [--dry-run] [--report-json PATH]"

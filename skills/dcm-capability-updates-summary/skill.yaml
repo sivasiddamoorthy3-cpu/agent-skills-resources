@@ -1,0 +1,17 @@
+name: dcm-capability-updates-summary
+version: 1.0.0
+description: Monitors the DCM workspace repository for changes since the last run, tracks new PRs, branches, and merges, analyzes Markdown file changes intelligently, and sends a detailed human-readable summary to a Teams webhook. Use to stay informed about capability updates in the DCM workspace.
+author: cascade
+role: engineering
+domain: engineering
+tags:
+  - monitoring
+  - github
+  - markdown
+  - teams
+  - dcm
+  - capability-tracking
+dependencies: []
+status: active
+created: 2026-06-30
+updated: 2026-06-30
