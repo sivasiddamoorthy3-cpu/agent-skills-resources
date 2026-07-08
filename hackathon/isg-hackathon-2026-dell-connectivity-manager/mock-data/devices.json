@@ -1,0 +1,122 @@
+[
+  {
+    "deviceId": "HXRT4M2",
+    "hostname": "idrac-east-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.1",
+    "location": "East US",
+    "tags": ["production", "tier-1"]
+  },
+  {
+    "deviceId": "JKL7N93",
+    "hostname": "idrac-east-002.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.1",
+    "location": "East US",
+    "tags": ["production", "tier-1"]
+  },
+  {
+    "deviceId": "BMQW5P1",
+    "hostname": "idrac-west-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.1.8",
+    "location": "West US",
+    "tags": ["production", "tier-2"]
+  },
+  {
+    "deviceId": "TRN8V62",
+    "hostname": "idrac-west-002.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.0",
+    "location": "West US",
+    "tags": ["staging", "tier-2"]
+  },
+  {
+    "deviceId": "FVCK2L7",
+    "hostname": "idrac-eu-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Express",
+    "dcmVersion": "4.0.5",
+    "location": "West Europe",
+    "tags": ["production", "tier-1"]
+  },
+  {
+    "deviceId": "GWPX9D4",
+    "hostname": "idrac-eu-002.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.1",
+    "location": "West Europe",
+    "tags": ["production", "tier-2"]
+  },
+  {
+    "deviceId": "MNQS3H8",
+    "hostname": "idrac-asia-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.1",
+    "location": "Southeast Asia",
+    "tags": ["production", "tier-1"]
+  },
+  {
+    "deviceId": "YPLK6A5",
+    "hostname": "idrac-asia-002.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.1",
+    "location": "Southeast Asia",
+    "tags": ["staging", "tier-2"]
+  },
+  {
+    "deviceId": "DCWJ1R9",
+    "hostname": "idrac-central-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.1.8",
+    "location": "Central US",
+    "tags": ["production", "tier-1"]
+  },
+  {
+    "deviceId": "XVBN4T3",
+    "hostname": "idrac-central-002.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Express",
+    "dcmVersion": "4.0.5",
+    "location": "Central US",
+    "tags": ["dev", "tier-3"]
+  },
+  {
+    "deviceId": "KTMF7W6",
+    "hostname": "idrac-south-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Express",
+    "dcmVersion": "3.9.2",
+    "location": "South Central US",
+    "tags": ["production", "tier-2"]
+  },
+  {
+    "deviceId": "RSHG2E8",
+    "hostname": "idrac-north-001.dell.local",
+    "product": "PowerEdge",
+    "model": "PowerEdge R750",
+    "os": "iDRAC9 Enterprise",
+    "dcmVersion": "4.2.1",
+    "location": "North Europe",
+    "tags": ["production", "tier-1"]
+  }
+]

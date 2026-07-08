@@ -1,0 +1,34 @@
+Hi {{ recipient_name }},
+
+****** URGENT ESCALATION (LEVEL 3) ******
+
+URGENT: This request requires immediate IT Security review.
+
+This approval request for {{ new_hire_name }} has been escalated to Level 3
+and requires your immediate attention.
+
+ESCALATION TIMELINE
+-------------------
+{% for entry in escalation_history %}
+Level {{ entry.level }} | {{ entry.approver }} | {{ entry.time }}
+{% endfor %}
+
+REQUEST DETAILS
+---------------
+New Hire: {{ new_hire_name }} ({{ new_hire_email }})
+Resource: {{ resource_type }} / {{ resource_id }}
+Access Level: {{ access_level }}
+Escalation Level: {{ escalation_level }}
+Hours Pending: {{ hours_pending }} hours
+SLA Deadline: {{ sla_deadline }}
+
+ACTIONS
+-------
+Approve: {{ approve_url }}
+Reject: {{ reject_url }}
+
+You can also review this request in the LaunchPad portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}

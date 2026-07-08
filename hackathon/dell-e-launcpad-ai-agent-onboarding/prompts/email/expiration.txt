@@ -1,0 +1,35 @@
+Hi {{ recipient_name }},
+
+*** APPROVAL EXPIRED ***
+
+This approval request has expired after {{ total_hours_pending }} hours.
+
+The approval request for {{ new_hire_name }} to access {{ resource_id }} was not
+actioned within the required timeframe and has expired.
+
+ESCALATION HISTORY
+------------------
+{% for entry in escalation_history %}
+Level {{ entry.level }} | {{ entry.approver }} | {{ entry.time }}
+{% endfor %}
+
+RESOURCE DETAILS
+----------------
+New Hire: {{ new_hire_name }} ({{ new_hire_email }})
+Resource: {{ resource_type }} / {{ resource_id }}
+Access Level: {{ access_level }}
+Total Hours Pending: {{ total_hours_pending }} hours
+
+NEXT STEPS
+----------
+This request has been closed due to expiration. To proceed with access provisioning:
+
+1. A new approval request must be submitted through LaunchPad.
+2. Contact the original requestor to re-initiate the process.
+3. Review your team's approval SLA policies to prevent future expirations.
+
+View full details in the LaunchPad portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}

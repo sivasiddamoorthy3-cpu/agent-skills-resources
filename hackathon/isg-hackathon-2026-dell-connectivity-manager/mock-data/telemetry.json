@@ -1,0 +1,86 @@
+[
+  {
+    "deviceId": "HXRT4M2",
+    "telemetryStatus": "GREEN",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "GREEN"}
+    ]
+  },
+  {
+    "deviceId": "JKL7N93",
+    "telemetryStatus": "GREEN",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 3, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "GREEN"}
+    ]
+  },
+  {
+    "deviceId": "BMQW5P1",
+    "telemetryStatus": "RED",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 8, "messageCount": 10, "state": "GREEN"},{"latencyMinutes": 12, "messageCount": 9, "state": "GREEN"},{"latencyMinutes": 35, "messageCount": 5, "state": "GREEN"},{"latencyMinutes": 50, "messageCount": 3, "state": "ORANGE"},{"latencyMinutes": 65, "messageCount": 1, "state": "RED"},{"latencyMinutes": 72, "messageCount": 0, "state": "RED"},{"latencyMinutes": 80, "messageCount": 0, "state": "RED"},{"latencyMinutes": 90, "messageCount": 0, "state": "RED"},{"latencyMinutes": 95, "messageCount": 0, "state": "RED"},{"latencyMinutes": 100, "messageCount": 0, "state": "RED"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "RED"}
+    ]
+  },
+  {
+    "deviceId": "TRN8V62",
+    "telemetryStatus": "GREEN",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "GREEN"}
+    ]
+  },
+  {
+    "deviceId": "FVCK2L7",
+    "telemetryStatus": "RED",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 120, "messageCount": 0, "state": "RED"},{"latencyMinutes": 125, "messageCount": 0, "state": "RED"},{"latencyMinutes": 130, "messageCount": 0, "state": "RED"},{"latencyMinutes": 135, "messageCount": 0, "state": "RED"},{"latencyMinutes": 140, "messageCount": 0, "state": "RED"},{"latencyMinutes": 145, "messageCount": 0, "state": "RED"},{"latencyMinutes": 150, "messageCount": 0, "state": "RED"},{"latencyMinutes": 155, "messageCount": 0, "state": "RED"},{"latencyMinutes": 160, "messageCount": 0, "state": "RED"},{"latencyMinutes": 165, "messageCount": 0, "state": "RED"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "RED"}
+    ]
+  },
+  {
+    "deviceId": "GWPX9D4",
+    "telemetryStatus": "GREEN",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "GREEN"}
+    ]
+  },
+  {
+    "deviceId": "MNQS3H8",
+    "telemetryStatus": "ORANGE",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 8, "messageCount": 10, "state": "GREEN"},{"latencyMinutes": 25, "messageCount": 7, "state": "GREEN"},{"latencyMinutes": 48, "messageCount": 4, "state": "ORANGE"},{"latencyMinutes": 50, "messageCount": 3, "state": "ORANGE"},{"latencyMinutes": 30, "messageCount": 6, "state": "GREEN"},{"latencyMinutes": 46, "messageCount": 4, "state": "ORANGE"},{"latencyMinutes": 52, "messageCount": 3, "state": "ORANGE"},{"latencyMinutes": 48, "messageCount": 3, "state": "ORANGE"},{"latencyMinutes": 50, "messageCount": 3, "state": "ORANGE"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "ORANGE"}
+    ]
+  },
+  {
+    "deviceId": "YPLK6A5",
+    "telemetryStatus": "RED",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 10, "messageCount": 8, "state": "GREEN"},{"latencyMinutes": 15, "messageCount": 6, "state": "GREEN"},{"latencyMinutes": 40, "messageCount": 3, "state": "GREEN"},{"latencyMinutes": 55, "messageCount": 2, "state": "ORANGE"},{"latencyMinutes": 65, "messageCount": 1, "state": "RED"},{"latencyMinutes": 20, "messageCount": 5, "state": "GREEN"},{"latencyMinutes": 70, "messageCount": 0, "state": "RED"},{"latencyMinutes": 75, "messageCount": 0, "state": "RED"},{"latencyMinutes": 80, "messageCount": 0, "state": "RED"},{"latencyMinutes": 85, "messageCount": 0, "state": "RED"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "RED"}
+    ]
+  },
+  {
+    "deviceId": "DCWJ1R9",
+    "telemetryStatus": "GREEN",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "GREEN"}
+    ]
+  },
+  {
+    "deviceId": "XVBN4T3",
+    "telemetryStatus": "RED",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 200, "messageCount": 0, "state": "RED"},{"latencyMinutes": 205, "messageCount": 0, "state": "RED"}], "timestamps": ["2026-02-18T13:00:00Z","2026-02-18T13:30:00Z"], "collectionInterval": "300s", "status": "RED"}
+    ]
+  },
+  {
+    "deviceId": "KTMF7W6",
+    "telemetryStatus": "RED",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [], "timestamps": [], "collectionInterval": "300s", "status": "RED"}
+    ]
+  },
+  {
+    "deviceId": "RSHG2E8",
+    "telemetryStatus": "GREEN",
+    "metrics": [
+      {"metric": "telemetry_state", "values": [{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 6, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 4, "messageCount": 11, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"},{"latencyMinutes": 5, "messageCount": 12, "state": "GREEN"}], "timestamps": ["2026-02-20T04:30:00Z","2026-02-20T04:35:00Z","2026-02-20T04:40:00Z","2026-02-20T04:45:00Z","2026-02-20T04:50:00Z","2026-02-20T04:55:00Z","2026-02-20T05:00:00Z","2026-02-20T05:05:00Z","2026-02-20T05:10:00Z","2026-02-20T05:15:00Z"], "collectionInterval": "300s", "status": "GREEN"}
+    ]
+  }
+]

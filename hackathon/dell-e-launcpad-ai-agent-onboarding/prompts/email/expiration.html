@@ -1,0 +1,125 @@
+{% extends "_base_layout.html" %}
+
+{% block title %}Approval Expired - LaunchPad{% endblock %}
+
+{% block header_badge %}
+<span style="display: inline-block; padding: 4px 12px; background-color: #6c757d; color: #ffffff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 4px;">Expired</span>
+{% endblock %}
+
+{% block content %}
+<p style="margin: 0 0 16px; font-size: 16px; color: #212529; line-height: 1.5;">
+    Hi {{ recipient_name }},
+</p>
+
+<!-- Expiration Notice Banner -->
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px;">
+    <tr>
+        <td style="padding: 14px 20px; background-color: #e2e3e5; border: 1px solid #d6d8db; border-radius: 6px; border-left: 4px solid #6c757d;">
+            <p style="margin: 0; font-size: 14px; color: #383d41; font-weight: 600; line-height: 1.5;">
+                This approval request has expired after {{ total_hours_pending }} hours
+            </p>
+        </td>
+    </tr>
+</table>
+
+<p style="margin: 0 0 24px; font-size: 15px; color: #495057; line-height: 1.6;">
+    The approval request for <strong>{{ new_hire_name }}</strong> to access <strong>{{ resource_id }}</strong> was not actioned within the required timeframe and has expired. Below is a summary of the escalation history and request details.
+</p>
+
+<!-- Escalation History Timeline -->
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; border: 1px solid #dee2e6; border-radius: 6px; border-collapse: collapse;">
+    <tr>
+        <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6;" colspan="3">
+            Escalation History
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 8px 16px; font-size: 12px; font-weight: 600; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #dee2e6; background-color: #f8f9fa;">
+            Level
+        </td>
+        <td style="padding: 8px 16px; font-size: 12px; font-weight: 600; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #dee2e6; background-color: #f8f9fa;">
+            Approver
+        </td>
+        <td style="padding: 8px 16px; font-size: 12px; font-weight: 600; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #dee2e6; background-color: #f8f9fa;">
+            Time
+        </td>
+    </tr>
+    {% for entry in escalation_history %}
+    <tr>
+        <td style="padding: 10px 16px; font-size: 14px; color: #212529; border-bottom: 1px solid #e9ecef;">
+            {{ entry.level }}
+        </td>
+        <td style="padding: 10px 16px; font-size: 14px; color: #212529; border-bottom: 1px solid #e9ecef;">
+            {{ entry.approver }}
+        </td>
+        <td style="padding: 10px 16px; font-size: 14px; color: #6c757d; border-bottom: 1px solid #e9ecef;">
+            {{ entry.time }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Resource Details Table -->
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; border: 1px solid #dee2e6; border-radius: 6px; border-collapse: collapse;">
+    <tr>
+        <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6;" colspan="2">
+            Resource Details
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 10px 16px; font-size: 14px; color: #6c757d; border-bottom: 1px solid #e9ecef; width: 140px;">
+            New Hire
+        </td>
+        <td style="padding: 10px 16px; font-size: 14px; color: #212529; border-bottom: 1px solid #e9ecef;">
+            {{ new_hire_name }} ({{ new_hire_email }})
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 10px 16px; font-size: 14px; color: #6c757d; border-bottom: 1px solid #e9ecef;">
+            Resource
+        </td>
+        <td style="padding: 10px 16px; font-size: 14px; color: #212529; border-bottom: 1px solid #e9ecef;">
+            {{ resource_type }} / {{ resource_id }}
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 10px 16px; font-size: 14px; color: #6c757d; border-bottom: 1px solid #e9ecef;">
+            Access Level
+        </td>
+        <td style="padding: 10px 16px; font-size: 14px; color: #212529; border-bottom: 1px solid #e9ecef;">
+            {{ access_level }}
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 10px 16px; font-size: 14px; color: #6c757d;">
+            Total Hours Pending
+        </td>
+        <td style="padding: 10px 16px; font-size: 14px; color: #212529;">
+            {{ total_hours_pending }} hours
+        </td>
+    </tr>
+</table>
+
+<!-- Next Steps -->
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin: 0 0 24px; border: 1px solid #dee2e6; border-radius: 6px; border-collapse: collapse;">
+    <tr>
+        <td style="padding: 12px 16px; font-size: 13px; font-weight: 600; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6;">
+            Next Steps
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 16px; font-size: 14px; color: #495057; line-height: 1.6;">
+            <p style="margin: 0 0 8px;">This request has been closed due to expiration. To proceed with access provisioning:</p>
+            <ol style="margin: 0; padding-left: 20px;">
+                <li style="margin-bottom: 6px;">A new approval request must be submitted through LaunchPad.</li>
+                <li style="margin-bottom: 6px;">Contact the original requestor to re-initiate the process.</li>
+                <li style="margin-bottom: 0;">Review your team's approval SLA policies to prevent future expirations.</li>
+            </ol>
+        </td>
+    </tr>
+</table>
+
+<p style="margin: 0; font-size: 13px; color: #6c757d; line-height: 1.5; text-align: center;">
+    View full details in the <a href="{{ portal_url }}" style="color: #0066cc; text-decoration: underline;">LaunchPad portal</a>.
+</p>
+{% endblock %}

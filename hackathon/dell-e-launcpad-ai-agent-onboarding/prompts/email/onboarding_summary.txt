@@ -1,0 +1,29 @@
+Welcome aboard, {{ recipient_name }}!
+
+Your onboarding is complete. Here's a summary of everything that was set up for you.
+
+PROVISIONED RESOURCES
+---------------------
+{% for r in provisioned_resources %}
+- {{ r.name }} ({{ r.type }}): {{ r.access_level }}
+{% endfor %}
+{% if rejected_items %}
+ITEMS NOT APPROVED
+------------------
+{% for item in rejected_items %}
+- {{ item.name }} ({{ item.type }}): {{ item.reason|default("Not specified") }}
+{% endfor %}
+{% endif %}
+SETUP TIME
+----------
+Total setup time: {{ time_to_ready }}
+
+GETTING STARTED
+---------------
+Your resources are ready. Visit the LaunchPad portal to view your access details, explore available tools, and find documentation to help you get started.
+
+LaunchPad Portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}

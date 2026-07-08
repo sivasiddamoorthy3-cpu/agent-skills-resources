@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Project: Dell Connectivity Manager
+  Domain: Device connectivity management and monitoring platform for DCM ecosystem
+  Tech stack: Python (FastAPI backend), React (frontend), TailwindCSS, SQLite (prototype DB)
+  AI: Python-based agentic layer for log analysis, summarization, reporting, suggestions, alerts
+  Mock data: JSON fixtures for devices, telemetry, connectivity, logs
+  Stakeholders: System Test, Dev, QA, SRE, Leadership
+  Evaluation: Business Value, Innovation, Implementation, Presentation/Demo
+
+rules:
+  proposal:
+    - Reference the SPEC.md for detailed requirements
+    - Include scope boundaries clearly
+  tasks:
+    - Break tasks into small implementable chunks
+    - Group by component (backend, frontend, AI, mock-data)

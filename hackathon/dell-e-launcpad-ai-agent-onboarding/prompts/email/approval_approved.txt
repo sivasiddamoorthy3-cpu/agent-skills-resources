@@ -1,0 +1,19 @@
+Hi {{ recipient_name }},
+
+Great news! Your {{ resource_type }} access has been approved.
+
+APPROVAL DETAILS
+----------------
+Resource Type: {{ resource_type }}
+Resource: {{ resource_id }}
+Access Level: {{ access_level }}
+Approved By: {{ approved_by }}
+Decision: Approved
+
+Your access is being provisioned and will be available shortly. You'll receive a follow-up notification once provisioning is complete.
+
+View your access details in the LaunchPad portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}

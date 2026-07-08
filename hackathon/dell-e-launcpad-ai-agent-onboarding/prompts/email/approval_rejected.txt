@@ -1,0 +1,25 @@
+Hi {{ recipient_name }},
+
+Your request for {{ resource_type }} / {{ resource_id }} was not approved.
+
+REQUEST DETAILS
+---------------
+Resource Type: {{ resource_type }}
+Resource: {{ resource_id }}
+Access Level: {{ access_level }}
+Reviewed By: {{ rejected_by }}
+Decision: Not Approved
+{% if rejection_reason %}
+REASON
+------
+{{ rejection_reason }}
+{% endif %}
+NEXT STEPS
+----------
+If you believe this is in error, please contact your manager or submit a new request with additional justification.
+
+View your requests in the LaunchPad portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}

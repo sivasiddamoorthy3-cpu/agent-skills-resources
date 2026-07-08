@@ -1,0 +1,118 @@
+[
+  {
+    "deviceId": "HXRT4M2",
+    "logs": [
+      {"timestamp": "2026-02-20T05:29:45Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-001-001"},
+      {"timestamp": "2026-02-20T05:25:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-001-002"},
+      {"timestamp": "2026-02-20T05:20:12Z", "level": "WARN", "source": "dcm-agent", "message": "Telemetry push latency elevated: 2500ms (threshold: 1000ms)", "traceId": "t-001-003"},
+      {"timestamp": "2026-02-20T05:15:00Z", "level": "INFO", "source": "dcm-agent", "message": "Configuration sync completed", "traceId": "t-001-004"},
+      {"timestamp": "2026-02-20T05:10:30Z", "level": "DEBUG", "source": "dcm-agent", "message": "Health check passed: all subsystems operational", "traceId": "t-001-005"}
+    ]
+  },
+  {
+    "deviceId": "JKL7N93",
+    "logs": [
+      {"timestamp": "2026-02-20T05:29:55Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-002-001"},
+      {"timestamp": "2026-02-20T05:28:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-002-002"},
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "INFO", "source": "dcm-agent", "message": "Configuration sync completed", "traceId": "t-002-003"},
+      {"timestamp": "2026-02-20T05:15:00Z", "level": "INFO", "source": "dcm-agent", "message": "Certificate renewal check: valid for 45 days", "traceId": "t-002-004"}
+    ]
+  },
+  {
+    "deviceId": "BMQW5P1",
+    "logs": [
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "ERROR", "source": "dcm-agent", "message": "Failed to push telemetry: connection timeout after 30s", "traceId": "t-003-001"},
+      {"timestamp": "2026-02-20T05:19:30Z", "level": "ERROR", "source": "dcm-agent", "message": "Network interface eth0: packet loss detected (15%)", "traceId": "t-003-002"},
+      {"timestamp": "2026-02-20T05:18:00Z", "level": "WARN", "source": "dcm-agent", "message": "CPU usage sustained above 90% for 10 minutes", "traceId": "t-003-003"},
+      {"timestamp": "2026-02-20T05:17:00Z", "level": "WARN", "source": "dcm-agent", "message": "Memory usage at 88.1%: approaching threshold (90%)", "traceId": "t-003-004"},
+      {"timestamp": "2026-02-20T05:15:00Z", "level": "ERROR", "source": "dcm-agent", "message": "Failed to push telemetry: connection timeout after 30s", "traceId": "t-003-005"},
+      {"timestamp": "2026-02-20T05:10:00Z", "level": "ERROR", "source": "dcm-agent", "message": "DNS resolution failed for telemetry-ingest.contoso.com", "traceId": "t-003-006"},
+      {"timestamp": "2026-02-20T05:05:00Z", "level": "WARN", "source": "dcm-agent", "message": "Heartbeat response time elevated: 1200ms", "traceId": "t-003-007"},
+      {"timestamp": "2026-02-20T05:00:00Z", "level": "ERROR", "source": "dcm-agent", "message": "Failed to push telemetry: connection reset by peer", "traceId": "t-003-008"},
+      {"timestamp": "2026-02-20T04:55:00Z", "level": "WARN", "source": "dcm-agent", "message": "Disk I/O latency spike: 450ms avg (normal: 5ms)", "traceId": "t-003-009"},
+      {"timestamp": "2026-02-20T04:50:00Z", "level": "INFO", "source": "dcm-agent", "message": "Attempting telemetry endpoint failover", "traceId": "t-003-010"}
+    ]
+  },
+  {
+    "deviceId": "TRN8V62",
+    "logs": [
+      {"timestamp": "2026-02-20T05:29:50Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-004-001"},
+      {"timestamp": "2026-02-20T05:25:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-004-002"},
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "INFO", "source": "dcm-agent", "message": "Staging environment health check passed", "traceId": "t-004-003"}
+    ]
+  },
+  {
+    "deviceId": "FVCK2L7",
+    "logs": [
+      {"timestamp": "2026-02-19T22:15:00Z", "level": "ERROR", "source": "dcm-agent", "message": "CRITICAL: Agent process terminated unexpectedly (exit code 137 - OOM killed)", "traceId": "t-005-001"},
+      {"timestamp": "2026-02-19T22:14:55Z", "level": "ERROR", "source": "dcm-agent", "message": "Memory allocation failed: unable to allocate 512MB for telemetry buffer", "traceId": "t-005-002"},
+      {"timestamp": "2026-02-19T22:14:50Z", "level": "ERROR", "source": "dcm-agent", "message": "System memory critical: 98.5% used, swap exhausted", "traceId": "t-005-003"},
+      {"timestamp": "2026-02-19T22:10:00Z", "level": "WARN", "source": "dcm-agent", "message": "Memory leak detected in telemetry collector module", "traceId": "t-005-004"},
+      {"timestamp": "2026-02-19T22:05:00Z", "level": "WARN", "source": "dcm-agent", "message": "Telemetry buffer growing unexpectedly: 256MB (limit: 512MB)", "traceId": "t-005-005"},
+      {"timestamp": "2026-02-19T22:00:00Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-005-006"},
+      {"timestamp": "2026-02-19T21:55:00Z", "level": "WARN", "source": "dcm-agent", "message": "Configuration update received: new telemetry collection interval (30s)", "traceId": "t-005-007"},
+      {"timestamp": "2026-02-19T21:50:00Z", "level": "INFO", "source": "dcm-agent", "message": "Agent version 4.0.5 running on Windows Server 2019", "traceId": "t-005-008"}
+    ]
+  },
+  {
+    "deviceId": "GWPX9D4",
+    "logs": [
+      {"timestamp": "2026-02-20T05:30:01Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-006-001"},
+      {"timestamp": "2026-02-20T05:25:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-006-002"},
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "INFO", "source": "dcm-agent", "message": "Security patch scan completed: system up to date", "traceId": "t-006-003"}
+    ]
+  },
+  {
+    "deviceId": "MNQS3H8",
+    "logs": [
+      {"timestamp": "2026-02-20T05:29:58Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-007-001"},
+      {"timestamp": "2026-02-20T05:25:00Z", "level": "WARN", "source": "dcm-agent", "message": "High network latency to management server: 120ms", "traceId": "t-007-002"},
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-007-003"},
+      {"timestamp": "2026-02-20T05:15:00Z", "level": "INFO", "source": "dcm-agent", "message": "Configuration sync completed", "traceId": "t-007-004"}
+    ]
+  },
+  {
+    "deviceId": "YPLK6A5",
+    "logs": [
+      {"timestamp": "2026-02-20T05:15:00Z", "level": "ERROR", "source": "dcm-agent", "message": "Heartbeat delivery failed: server returned 503 Service Unavailable", "traceId": "t-008-001"},
+      {"timestamp": "2026-02-20T05:14:00Z", "level": "ERROR", "source": "dcm-agent", "message": "TLS handshake failed: certificate verification error", "traceId": "t-008-002"},
+      {"timestamp": "2026-02-20T05:13:00Z", "level": "WARN", "source": "dcm-agent", "message": "CPU throttling detected: thermal limit reached", "traceId": "t-008-003"},
+      {"timestamp": "2026-02-20T05:10:00Z", "level": "ERROR", "source": "dcm-agent", "message": "Failed to write telemetry to local cache: disk full", "traceId": "t-008-004"},
+      {"timestamp": "2026-02-20T05:05:00Z", "level": "WARN", "source": "dcm-agent", "message": "Disk usage at 72.5%: cleanup recommended", "traceId": "t-008-005"},
+      {"timestamp": "2026-02-20T05:00:00Z", "level": "ERROR", "source": "dcm-agent", "message": "Heartbeat delivery failed: connection refused", "traceId": "t-008-006"},
+      {"timestamp": "2026-02-20T04:55:00Z", "level": "WARN", "source": "dcm-agent", "message": "Multiple heartbeat failures detected: 3 consecutive failures", "traceId": "t-008-007"}
+    ]
+  },
+  {
+    "deviceId": "DCWJ1R9",
+    "logs": [
+      {"timestamp": "2026-02-20T05:30:02Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-009-001"},
+      {"timestamp": "2026-02-20T05:25:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-009-002"},
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "DEBUG", "source": "dcm-agent", "message": "System uptime: 180 days, all services healthy", "traceId": "t-009-003"}
+    ]
+  },
+  {
+    "deviceId": "XVBN4T3",
+    "logs": [
+      {"timestamp": "2026-02-18T14:00:00Z", "level": "ERROR", "source": "dcm-agent", "message": "FATAL: Unhandled exception in main loop - agent shutting down", "traceId": "t-010-001"},
+      {"timestamp": "2026-02-18T13:59:55Z", "level": "ERROR", "source": "dcm-agent", "message": "Stack overflow in configuration parser: recursive include detected", "traceId": "t-010-002"},
+      {"timestamp": "2026-02-18T13:59:50Z", "level": "ERROR", "source": "dcm-agent", "message": "Configuration file corrupted: invalid YAML at line 42", "traceId": "t-010-003"},
+      {"timestamp": "2026-02-18T13:55:00Z", "level": "WARN", "source": "dcm-agent", "message": "Configuration update received from management server", "traceId": "t-010-004"},
+      {"timestamp": "2026-02-18T13:50:00Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-010-005"},
+      {"timestamp": "2026-02-18T13:45:00Z", "level": "INFO", "source": "dcm-agent", "message": "Agent running in dev environment", "traceId": "t-010-006"}
+    ]
+  },
+  {
+    "deviceId": "KTMF7W6",
+    "logs": []
+  },
+  {
+    "deviceId": "RSHG2E8",
+    "logs": [
+      {"timestamp": "2026-02-20T05:29:59Z", "level": "INFO", "source": "dcm-agent", "message": "Heartbeat sent successfully", "traceId": "t-012-001"},
+      {"timestamp": "2026-02-20T05:25:00Z", "level": "INFO", "source": "dcm-agent", "message": "Telemetry push completed: 3 metrics sent", "traceId": "t-012-002"},
+      {"timestamp": "2026-02-20T05:20:00Z", "level": "INFO", "source": "dcm-agent", "message": "Automated backup completed successfully", "traceId": "t-012-003"},
+      {"timestamp": "2026-02-20T05:15:00Z", "level": "INFO", "source": "dcm-agent", "message": "Configuration sync completed", "traceId": "t-012-004"}
+    ]
+  }
+]

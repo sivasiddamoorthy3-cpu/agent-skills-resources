@@ -1,0 +1,218 @@
+[
+  {
+    "deviceId": "HXRT4M2",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:30:00Z",
+    "uptimeHours": 720,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  },
+  {
+    "deviceId": "JKL7N93",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:29:55Z",
+    "uptimeHours": 1440,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  },
+  {
+    "deviceId": "BMQW5P1",
+    "status": "OFFLINE",
+    "lastSeen": "2026-02-20T05:20:00Z",
+    "uptimeHours": 48,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "OFFLINE"}
+    ]
+  },
+  {
+    "deviceId": "TRN8V62",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:29:50Z",
+    "uptimeHours": 360,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  },
+  {
+    "deviceId": "FVCK2L7",
+    "status": "OFFLINE",
+    "lastSeen": "2026-02-19T22:15:00Z",
+    "uptimeHours": 0,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "OFFLINE"}
+    ]
+  },
+  {
+    "deviceId": "GWPX9D4",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:30:01Z",
+    "uptimeHours": 2160,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  },
+  {
+    "deviceId": "MNQS3H8",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:29:58Z",
+    "uptimeHours": 168,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  },
+  {
+    "deviceId": "YPLK6A5",
+    "status": "OFFLINE",
+    "lastSeen": "2026-02-20T05:15:00Z",
+    "uptimeHours": 24,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "OFFLINE"}
+    ]
+  },
+  {
+    "deviceId": "DCWJ1R9",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:30:02Z",
+    "uptimeHours": 4320,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  },
+  {
+    "deviceId": "XVBN4T3",
+    "status": "OFFLINE",
+    "lastSeen": "2026-02-18T14:00:00Z",
+    "uptimeHours": 0,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "OFFLINE"}
+    ]
+  },
+  {
+    "deviceId": "KTMF7W6",
+    "status": "OFFLINE",
+    "lastSeen": null,
+    "uptimeHours": 0,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "OFFLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "OFFLINE"}
+    ]
+  },
+  {
+    "deviceId": "RSHG2E8",
+    "status": "ONLINE",
+    "lastSeen": "2026-02-20T05:29:59Z",
+    "uptimeHours": 960,
+    "connectivityHistory": [
+      {"timestamp": "2026-02-20T04:30:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:35:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:40:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:45:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:50:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T04:55:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:00:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:05:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:10:00Z", "status": "ONLINE"},
+      {"timestamp": "2026-02-20T05:15:00Z", "status": "ONLINE"}
+    ]
+  }
+]

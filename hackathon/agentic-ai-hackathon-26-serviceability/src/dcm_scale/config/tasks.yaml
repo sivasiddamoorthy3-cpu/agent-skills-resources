@@ -1,0 +1,214 @@
+log_analysis_task:
+  description: >
+    Perform a <10> minute log analysis for a Kubernetes pod via the Kubernetes MCP Server
+    Here are the detailed instruction set to be followed in order to perform the log analysis. 
+    
+    ## Inputs
+    Inputs:
+    - NAMESPACE, POD, CONTAINER (optional), SEVERITY_TOKENS (default ["ERROR","WARN","WARNING"]),
+      EXCLUDE_PATTERNS (optional), INCLUDE_PATTERNS(optional), TOP_K (default 5), STEP_SECONDS (default 60), RAW_LINES_LIMIT (default 100)
+  
+    NAMESPACE: at1-agg-svc-dev3
+    POD: aggregator-at1-nonprod-0
+    CONTAINER: aggregator
+    STEP_SECONDS: 30s
+    EXCLUDE_PATTERNS: "relay error"
+    INCLUDE_PATTERNS: "certificate validation"
+    TOP_K: 5
+    SEVERITY_TOKENS: "ERROR"
+    
+    ## Tool invocation notes:
+      - The MCP server must be connected on the agent and expose `pods_log`.
+      - Use 'pods_log' exactly as provided; fill <NAMESPACE>, <POD>, and other details from Inputs.
+
+    ## Process
+    Peform all the below process strictly. Don't try to reuse same output and repeat any step again. 
+    Process:
+    A) Fetch logs covering last 10 minutes
+      - Prefer server-side filtering via '--since=2m' and '--timestamps' when the tool allows.
+      - If 'pods_log' lack 'since', fetch RAW_LINES_LIMIT lines and post-filter by timestamps:
+        retain only lines within [END-10m, END].
+    B) Normalize each line to CSV row:
+      - timestamp: parse from log if present; else assign ingestion timestamp and mark 'approx'.
+      - namespace, pod, container: fill from Inputs/tool response; container may be parsed if logs include container prefix.
+      - severity: detect via SEVERITY_TOKENS (case-insensitive); default 'OTHER'.
+      - message: full log line after trimming and excluding EXCLUDE_PATTERNS (regex list).
+    C) Compute aggregates:
+      - Summary counts: total_lines, error_count, warn_count.
+      - Top messages: normalize by stripping dynamic tokens (UUIDs, request IDs) and aggregate; pick TOP_K, look for INCLUDE_PATTERNS.
+      - Timeline: bucket by STEP_SECONDS from START→END and count per severity.
+    D) Persist outputs:
+      - summary.csv (metric,value)
+      - top_messages.csv (message,count)
+      - timeline.csv (minute_utc,error_count,warn_count,other_count,total)
+    E) Generate Markdown:
+      - Follow the exact template (Summary, Top-N, Timeline, Observations, Raw files).
+      - Include at least 2 insights (e.g., peak-error minute, recurring error signature).
+    F) Quality gates:
+      - Ensure window is precisely last 10 minutes (UTC START→END in header).
+      - No empty numeric cells in summary table.
+      - At least one timeline row per minute.
+      - Print absolute path to the Markdown report upon completion.
+  expected_output: >   
+    ## Outputs
+    - Markdown:
+    - CSV: summary.csv        (metric,value)
+    - CSV: top_messages.csv   (message,count)
+    - CSV: timeline.csv       (minute_utc,error_count,warn_count,other_count,total)
+
+    Markdown must include:
+    1) Header with pod identity and exact 10-minute UTC window.
+    2) Summary table (total_lines, error_count, warn_count, unique_messages).
+    3) Top-10 recurring errors.
+    4) At least five observations.
+  agent: log_analysis_agent
+  markdown: 'True'
+
+# metrics_analysis_task:
+#   description: >
+#     Perform a <10> minute metrics analysis for a Kubernetes pod.
+#     Use Dynatrace MCP Server to analyze CPU & memory usage for a Kubernetes pod over the last 10 minutes.
+#     Compute min/max/avg/stddev, memory trend, and spikes, then produce JSON and Markdown artifacts.
+#     Here are the detailed instruction set to be followed in order to perform the metrics analysis.
+    
+#     ## Inputs
+#     Inputs:
+#     CLUSTER: api-a1-np.kob.dell.com
+#     NAMESPACE: at1-agg-svc-dev3
+#     POD: aggregator-at1-nonprod-0
+#     CONTAINER: aggregator
+#     STEP_SECONDS: 20s
+
+#     ## Tool invocation notes:
+#     Tool invocation notes
+#       - The MCP server must be connected on the agent (streamable-http) and expose `execute_dql`.
+#       - Use DQL exactly as provided; fill <NAMESPACE>, <POD>, <CLUSTER> and <STEP_SECONDS> from inputs.
+    
+#     ## Process
+#     Perform the below steps strictly:  
+#     Steps:
+#     1) Time window & step
+#       - END = now(UTC)
+#       - START = END - 10m
+#       - STEP = STEP_SECONDS (default 30s)
+    
+#     2) Run DQL via MCP: CPU per-container timeseries (mCPU) and Memory working set.
+#       Tool: execute_dql
+#       {
+#         "dqlStatement": "timeseries cpu_sum = sum(dt.kubernetes.container.cpu_usage), cpu_avg = avg(dt.kubernetes.container.cpu_usage), mem_avg = avg(dt.kubernetes.container.memory_working_set), filter: { k8s.cluster.name == \"api-a1-np.kob.dell.com\" AND k8s.namespace.name == \"at1-agg-svc-dev3\" }, interval: 20s, from: now()-10m, to: now()"
+#       }
+
+#     3) Transform results
+#       - Persist raw arrays into:
+#         * cpu_timeseries.csv (timestamp,pod,container,value,units=mCPU)
+#         * mem_timeseries.csv (timestamp,pod,container,value,units=MB)
+#       - For each timestamp, sum across containers to derive pod-level values.
+#       - Compute summary stats over the 10m window (pod-level):
+#         * min, average (mean), max
+    
+#     4) Report
+#       - Generate Markdown: metric_analysis.md
+#       - Use the exact template sections:
+#         Header (pod, window, step, source)
+#         Summary tables (CPU mCPU, Memory MB)
+#         Time-series highlights:
+#           - Show TOP_SPIKES spikes for CPU & Memory (container, timestamp, value)
+#         Observations (at least 2 insights: spikes/sustained usage/OOM risk)
+
+#     5) Quality gates
+#       - At least 60 samples per series (20s step for 30m).
+#       - Units: CPU=mCPU, Memory=MB.
+#       - No empty cells in summary.
+#       - Print absolute path to the report upon completion.
+#   expected_output: >    
+#     ## Outputs
+#     Create the following in the working directory: 
+#     - Markdown: metric_analysis.md
+
+#     Markdown must include:
+#     1) Header with namespace/pod and exact 30-minute UTC window.
+#     2) Summary tables with min/avg/max for CPU (mCPU) and Memory (MB).
+#     3) Time-series highlights (top <TOP_SPIKES> spikes).
+#     4) Observations (≥2 insights).
+#     5) Raw files appendix.
+
+#     Follow the below Markdown template (must match exactly):  
+#       # Pod Metrics Report (Dynatrace MCP)
+#       - Namespace: `<NAMESPACE>`
+#       - Pod: `<POD>`
+#       - Window: `<START_UTC>` → `<END_UTC>` (10m)
+#       - Source: Dynatrace MCP (`execute_dql`)
+#       - Step: `<STEP_SECONDS>` seconds
+
+#       ## Summary
+
+#       ### CPU (millicores)
+#       | metric | min | avg | max | units |
+#       |---|---:|---:|---:|---|
+#       | cpu_usage_mcores | <min> | <avg> | <max> | mCPU |
+
+#       ### Memory (MB)
+#       | metric | min | avg | max | units |
+#       |---|---:|---:|---:|---|
+#       | memory_working_set_mb | <min> | <avg> | <max> | MB |
+
+#       ## Time-series Highlights
+#       - Top CPU spikes (container, timestamp, value mCPU)
+#       - Top Memory spikes (container, timestamp, value MB)
+
+#       ## Observations
+#       - Notable CPU spikes or sustained load
+#       - Potential OOM risk
+#   agent: metrics_analysis_agent
+#   markdown: 'True'
+
+analyst_task:
+  name: Analyst
+  description: >
+    This task is designed to help you analyze the logs and metrics of a service running inside a kubernetes environment.
+    Use the output from the log analysis and metric analysis tasks to synthesize evidence collected by the log analysis and metric analysis tasks into an RCA.
+    Make use of confluence-mcp-server to gather the knowledge you need.
+    Here are the detailed instruction set to be followed in order to perform the detailed root cause analysis.
+
+    ## Tool invocation notes
+    - Use 'confluence_search' to search the content.
+
+    ## Process
+    - Search for this confluence page "https://confluence.cec.lab.emc.com/spaces/~babuss/pages/2600078500/Troubleshooting+Guide"
+    - Use the output from log_analysis_task having error message.
+    - Perform the below steps for each error message in the troubleshooting guide:
+        - Search for the error message pattern in the troubleshooting guide.
+        - Gather the root cause analysis corresponding the error.
+    - Create a summary of each error and the RCA.
+  expected_output: >
+    ## Outputs
+    Create the following in the working directory: 
+    - Markdown: analyst.md
+    Follow the below json schema
+     {
+      "classification":
+      "error"
+      "message":
+      "root cause analysis":
+     }
+  agent: analyst_agent
+  context: [log_analysis_task]
+  markdown: 'True'
+
+send_teams_alert_task:
+  description: |
+    Send a Microsoft Teams alert for the following event.
+
+    Required:
+    - text: "{{ text }}"
+
+    Optional:
+    - title: "{{ title }}"
+    - details: "{{ details }}"
+    - webhook_url: "{{ webhook_url }}"
+
+    Use the `teams_webhook_alert` tool to deliver the message. If webhook_url is
+    not provided, the tool will use the environment variable `DCM_TEAMS_WEBHOOK`.
+  expected_output: >
+    Return "Sent" on success. On failure, return "Failed: <reason>".
+  agent: alert_agent

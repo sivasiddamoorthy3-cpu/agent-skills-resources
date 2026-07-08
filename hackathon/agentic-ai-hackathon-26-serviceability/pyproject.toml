@@ -1,0 +1,28 @@
+[project]
+name = "dcm_scale"
+version = "0.1.0"
+description = "dcm-scale using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai-tools[mcp]>=1.4.1",
+    "crewai[tools]==1.4.1",
+    "litellm>=1.80.0",
+    "mcp>=1.21.2",
+    "tools>=1.0.20",
+]
+
+[project.scripts]
+dcm_scale = "dcm_scale.main:run"
+run_crew = "dcm_scale.main:run"
+train = "dcm_scale.main:train"
+replay = "dcm_scale.main:replay"
+test = "dcm_scale.main:test"
+run_with_trigger = "dcm_scale.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"

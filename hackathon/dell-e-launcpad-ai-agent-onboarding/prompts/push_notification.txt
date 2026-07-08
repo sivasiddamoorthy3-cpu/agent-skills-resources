@@ -1,0 +1,55 @@
+# Push Notification Templates
+# Each section is a named template with {{variable}} placeholders matching event payload fields.
+
+## session_complete
+🎉 Onboarding Complete
+{{employee_name}}'s onboarding session has completed successfully.
+Session: {{session_id}}
+Completed at: {{completed_at}}
+All {{task_count}} tasks provisioned.
+
+## session_failed
+❌ Onboarding Failed
+{{employee_name}}'s onboarding session encountered an error.
+Session: {{session_id}}
+Failed at: {{failed_at}}
+Reason: {{failure_reason}}
+Please review the session log and take corrective action.
+
+## new_approval_request
+🔐 Approval Required
+A new access approval request needs your attention.
+New Hire: {{employee_name}} ({{employee_email}})
+Resource: {{resource_type}} — {{resource_id}}
+Access Level: {{access_level}}
+Session: {{session_id}}
+Request ID: {{approval_request_id}}
+SLA: Please respond within {{sla_hours}} hours.
+
+## approval_escalation
+⚠️ Escalated Approval
+An approval request has been escalated due to SLA timeout.
+New Hire: {{employee_name}} ({{employee_email}})
+Resource: {{resource_type}} — {{resource_id}}
+Original Approver: {{original_approver}}
+Escalation Level: {{escalation_level}}
+Session: {{session_id}}
+Request ID: {{approval_request_id}}
+This requires your immediate attention.
+
+## task_completed
+✅ Task Completed
+Task "{{task_name}}" has been completed for {{employee_name}}.
+Session: {{session_id}}
+Task ID: {{task_id}}
+System: {{target_system}}
+Completed at: {{completed_at}}
+
+## task_failed
+⚠️ Task Failed
+Task "{{task_name}}" failed for {{employee_name}}.
+Session: {{session_id}}
+Task ID: {{task_id}}
+System: {{target_system}}
+Error: {{error_message}}
+The saga compensator will attempt rollback if applicable.

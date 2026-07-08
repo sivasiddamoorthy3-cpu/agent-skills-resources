@@ -34,6 +34,27 @@ An autonomous agent specialized in orchestrating security tooling, evaluating re
 
 ---
 
+## 🏆 Hackathon Projects
+
+We host complete end-to-end hackathon implementations showcasing agentic capabilities applied to real-world infrastructure and platform challenges:
+
+### 🚀 [**Dell E-Launchpad AI Agent Onboarding**](hackathon/dell-e-launcpad-ai-agent-onboarding/)
+A highly integrated, production-grade onboarding agent built to streamline and automate new developer setups, tool configurations, verification routines, and enterprise integrations.
+- **Location**: `hackathon/dell-e-launcpad-ai-agent-onboarding/`
+- **Usecase**: Accelerates developer onboarding by configuring secure dev workspaces, testing platform connectivity (Okta, Nexus integrations), downloading key platform dependencies, and executing validation tests autonomously.
+
+### 📟 [**Agentic AI Hackathon 2026 - Serviceability**](hackathon/agentic-ai-hackathon-26-serviceability/)
+A comprehensive serviceability agent designed to parse hardware warnings/alerts, check runtime system metrics, query diagnostic playbooks, and formulate clear corrective resolution paths autonomously.
+- **Location**: `hackathon/agentic-ai-hackathon-26-serviceability/`
+- **Usecase**: Automated datacenter alerts troubleshooting, alert classification, and resolution routing.
+
+### 🌐 [**ISG Hackathon 2026 - Dell Connectivity Manager**](hackathon/isg-hackathon-2026-dell-connectivity-manager/)
+An end-to-end integration demonstrating advanced generative workflows applied to Dell Connectivity Manager, compiling full specs, generating frontends/backends, and storing confluence documentation.
+- **Location**: `hackathon/isg-hackathon-2026-dell-connectivity-manager/`
+- **Usecase**: Blueprint for generating mock microservices, building front-end portals, and preparing technical specifications automatically.
+
+---
+
 ## 🔄 Automated Workflows
 
 We provide multi-step operational playbooks (Workflows) that guide agents or developers through complex integration sequences:
@@ -56,8 +77,20 @@ agent-skills-resources/
 ├── agent-skills-guide.md              ← Complete guide to Agent Skills
 ├── agent-skills-cheatsheet.md         ← Quick reference cheat sheet
 │
+├── agents/                            ← Autonomous Agent definitions
+│   └── security-report-agent/         ← Security Report Agent folder
+│
+├── hackathon/                         ← Advanced AI Hackathon implementations
+│   ├── agentic-ai-hackathon-26-serviceability/ ← Datacenter Serviceability Agent
+│   ├── isg-hackathon-2026-dell-connectivity-manager/ ← Dell Connectivity Manager Blueprint
+│   └── dell-e-launcpad-ai-agent-onboarding/ ← Enterprise Developer Onboarding Agent
+│
+├── workflows/                         ← Multi-step playbooks/workflows
+│   └── security-code-report/          ← Consolidated scanning pipeline playbook
+│
 └── skills/                            ← All skills live here
     ├── README.md                      ← Skills catalog with execution guides
+```,old_string:
     │
     ├── daily-standup-formatter/       ── Skill 1
     │   ├── SKILL.md                   ← Agent instructions

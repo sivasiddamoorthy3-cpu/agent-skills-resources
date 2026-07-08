@@ -1,0 +1,27 @@
+Hi {{ recipient_name }},
+
+*** ESCALATION (LEVEL 2) ***
+
+WARNING: This approval request has been pending for {{ hours_pending }} hours.
+Originally assigned to {{ original_approver }}, now escalated to you.
+
+REQUEST DETAILS
+---------------
+New Hire: {{ new_hire_name }} ({{ new_hire_email }})
+Resource: {{ resource_type }} / {{ resource_id }}
+Access Level: {{ access_level }}
+Escalation Level: {{ escalation_level }}
+Hours Pending: {{ hours_pending }} hours
+Original Approver: {{ original_approver }}
+SLA Deadline: {{ sla_deadline }}
+
+ACTIONS
+-------
+Approve: {{ approve_url }}
+Reject: {{ reject_url }}
+
+You can also review this request in the LaunchPad portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}

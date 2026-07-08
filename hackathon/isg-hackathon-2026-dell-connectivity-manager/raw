@@ -1,0 +1,49 @@
+# connectivity-manager
+This repository holds the POC code for connectivity manager created as part of ISG Hackathon 2026
+DCM Device Manager
+Manage/Monitor any device on which DCM client is deployed.
+Monitor:
+- Connectivity state
+- Telemetry State
+Management:
+- SAC on-demand
+- Remote support assist.
+
+AI use cases:
+- Understand why connectivity is down.
+- If connectivity is up, telemetry is down: 
+    - Check all the cloud services up and running.
+    - Hit another API endpoint to see the telemtry state.
+    - Find the error and suggest the best action.
+- If connectivity is down:
+    - Try to 
+
+- Reports
+    - Trend reports.
+        Connectivity 
+
+X-Factor
+- AI Analaysis
+- Remote support
+- SAC On-demand
+- Generating alerts/Alerts analyze 
+- Better reports and trends - AI powered
+
+
+- Spec Change:
+- Update the main dashboard to include:
+    - Total connected devices - Online/Offline by reading the connectivity state.
+    - Total devices - Telemetry state by reading the telemetry state.
+        - Red - Not sending telemetry data from last 1 hour.
+        - Green - Sending telemetry data every 5 minutes.
+        - Orange - Sending telemetry data intermittently. 3,4 times in last 1 hour.
+    - Add Reports tab to show:
+        - Connectivity trend chart.
+        - Telemetry trend chart.
+        - Daily, monthly, yearly trend.
+    - Hook AI agents to the reports.
+        - AI agent to analyze the connectivity trend.
+        - AI agent to analyze the telemetry trend.
+        - AI agent to analyze the daily trend.
+        - AI agent to analyze the monthly trend.
+        - AI agent to analyze the yearly trend.

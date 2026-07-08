@@ -1,0 +1,84 @@
+schema: spec-driven
+
+# Project context
+context: |
+  Project: LaunchPad AI Agent for Onboarding
+  Domain: Enterprise employee onboarding automation
+  
+  Tech Stack:
+    - Agent Framework: CrewAI with multi-agent coordination (4 agents: Orchestrator, Access Provisioning, Compliance, Notification)
+    - LLM: GPT-4o (primary), GPT-3.5-turbo (fallback)
+    - Database: PostgreSQL (6 core tables: entitlement_matrix, onboarding_sessions, audit_log, approval_requests, provisioning_tasks, onboarding_checklist)
+    - Storage: Blob storage for artifacts, runbooks, prompt templates
+    - Backend: Python with async/await patterns
+    - UI: React with TypeScript for dashboards
+    - Observability: OpenTelemetry, Grafana, PagerDuty/Opsgenie
+    - Deployment: Docker, Kubernetes (Helm charts), Terraform/Pulumi IaC
+    - CI/CD: GitHub Actions / Jenkins with automated testing pipeline
+  
+  Key Integrations:
+    - IAM: User and group management, SSO
+    - GitHub: Repository access, team membership, SSH keys
+    - Nexus Infrastructure Management: Ubuntu VM provisioning (Dell internal: https://nexus.cec.delllabs.net/infrastructure/infrastructure-management)
+    - Microsoft Teams/SharePoint: Channel membership, notifications, file sharing
+  
+  Architecture Patterns:
+    - Saga Pattern: Compensation-based error handling with rollback capabilities
+    - Idempotency: Every provisioning task has unique idempotency_key format: {session_id}:{task_type}:{target_resource}
+    - State Machine: 10 states (INITIATED → PROFILING → POLICY_LOOKUP → DRY_RUN_REVIEW → APPROVAL_PENDING → PROVISIONING → VERIFICATION → COMPLETED/FAILED/PARTIALLY_COMPLETED)
+    - Circuit Breaker: Per external system, opens after 5 consecutive failures
+    - Retry Policy: Max 3 retries with exponential backoff (1s, 4s, 16s)
+  
+  Security & Compliance:
+    - OAuth 2.0 for API auth, mTLS for service-to-service
+    - RBAC with least-privilege principle
+    - Multi-level approval gates for privileged access
+    - 100% audit trail with correlation IDs
+    - SOX, GDPR compliance requirements
+  
+  Conventions:
+    - Structured logging: JSON format with correlation IDs
+    - All database tables use snake_case
+    - All API endpoints follow REST conventions
+    - All provisioning actions must be idempotent and compensatable
+    - Prompt templates version-controlled in /prompts/ directory
+    - Feature flags for progressive rollout
+  
+  Success Metrics:
+    - Time-to-first-commit: < 4 hours
+    - Environment readiness: < 1 business day
+    - Ticket reduction: 80% decrease
+    - Access accuracy: 99.5% compliance rate
+    - System uptime: 99.9%
+
+# Per-artifact rules
+rules:
+  proposal:
+    - Keep proposals focused on single, well-defined changes
+    - Always include impact on existing integrations (IAM, GitHub, Nexus, Teams)
+    - Consider saga compensation implications for any new provisioning steps
+    - Include security and compliance considerations
+    - Reference specific sections of launchpad-ai-agent-spec.md
+  
+  design:
+    - Include state machine transitions if workflow changes
+    - Define idempotency strategy for new operations
+    - Specify rollback/compensation actions for new provisioning tasks
+    - Include data model changes with full SQL DDL
+    - Define OpenTelemetry tracing spans for new flows
+    - Consider approval gates and escalation paths
+  
+  tasks:
+    - Break into chunks of max 4 hours work
+    - "Tag tasks by component: [agent], [api], [ui], [db], [integration], [test], [docs]"
+    - Include test requirements (unit, integration, e2e, contract)
+    - Specify affected agents (Orchestrator, Access Provisioning, Compliance, Notification)
+    - Include audit log requirements for state-changing operations
+  
+  tests:
+    - Unit tests: pytest with >80% coverage
+    - Integration tests: Use WireMock/Mockoon for external API mocks
+    - E2E tests: Playwright for UI, pytest scenarios for agent workflows
+    - Contract tests: Pact for all integration points
+    - Include chaos/failure scenarios to validate saga compensation
+    - Load tests: k6/Locust targeting 50 concurrent sessions

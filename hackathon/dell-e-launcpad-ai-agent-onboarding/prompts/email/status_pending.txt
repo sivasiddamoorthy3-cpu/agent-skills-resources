@@ -1,0 +1,18 @@
+Hi {{ recipient_name }},
+
+Your onboarding is pending approval for {{ resource_type }}.
+
+REQUEST STATUS
+--------------
+Resource: {{ resource_type }}{% if resource_id %} / {{ resource_id }}{% endif %}
+Access Level: {{ access_level }}
+Status: Pending Approval
+Estimated Completion: {{ estimated_timeline }}
+
+No action needed from you. We'll notify you when there's an update.
+
+You can check the status of your onboarding in the LaunchPad portal: {{ portal_url }}
+
+---
+This is an automated notification from LaunchPad.
+Manage your notification preferences or unsubscribe: {{ unsubscribe_url }}
